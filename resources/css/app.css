@@ -1,0 +1,166 @@
+@import 'tailwindcss';
+@import '@heroui/styles';
+@source '../js';
+@source '../../node_modules/@heroui';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Token Neobrutalism — Kerjain (PRD §7.2)
+ * Mode terang: latar krem (#FFFDF5), border & bayangan hitam (#0A0A0A).
+ * Mode gelap: latar hitam (#000000), bayangan aksen kuning (#FFD60A) agar tetap terlihat.
+ * Kontras: teks di atas warna aksen SELALU hitam (#0A0A0A) — bukan putih!
+ */
+:root {
+    --bg: #fffdf5;
+    --surface: #ffffff;
+    --surface-muted: #f5f1e3;
+    --fg: #0a0a0a;
+    --fg-muted: #424242;
+    --border-strong: #0a0a0a;
+    --shadow-color: #0a0a0a;
+    --border-w: 3px;
+    --radius-brut: 4px;
+
+    --accent-yellow: #ffd60a;
+    --accent-pink: #ff5c8a;
+    --accent-blue: #4d7cff;
+    --accent-green: #3ddc84;
+
+    /* Override token HeroUI v3 agar selaras neobrutalism */
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --background: #fffdf5;
+    --foreground: #0a0a0a;
+    --accent: #ffd60a;
+    --accent-foreground: #0a0a0a;
+}
+
+.dark {
+    --bg: #000000;
+    --surface: #111111;
+    --surface-muted: #1b1b1b;
+    --fg: #f5f5f5;
+    --fg-muted: #b8b8b8;
+    --border-strong: #f5f5f5;
+    --shadow-color: #ffd60a;
+    --border-w: 2.5px;
+
+    --background: #000000;
+    --foreground: #f5f5f5;
+    --accent: #ffd60a;
+    --accent-foreground: #0a0a0a;
+}
+
+@theme inline {
+    --color-bg: var(--bg);
+    --color-surface: var(--surface);
+    --color-surface-muted: var(--surface-muted);
+    --color-fg: var(--fg);
+    --color-fg-muted: var(--fg-muted);
+    --color-border-strong: var(--border-strong);
+    --color-accent-yellow: var(--accent-yellow);
+    --color-accent-pink: var(--accent-pink);
+    --color-accent-blue: var(--accent-blue);
+    --color-accent-green: var(--accent-green);
+    --font-display: 'Space Grotesk', 'Inter', ui-sans-serif, sans-serif;
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+    html {
+        background-color: var(--bg);
+        color: var(--fg);
+        font-family: var(--font-sans);
+    }
+
+    body {
+        background-color: var(--bg);
+        color: var(--fg);
+        min-height: 100dvh;
+    }
+
+    h1,
+    h2,
+    h3,
+    .font-display {
+        font-family: var(--font-display);
+    }
+
+    :focus-visible {
+        outline: 3px solid var(--accent-yellow);
+        outline-offset: 2px;
+    }
+}
+
+/* Utilitas Neobrutalism */
+.brut-card {
+    background-color: var(--surface);
+    color: var(--fg);
+    border: var(--border-w) solid var(--border-strong);
+    border-radius: var(--radius-brut);
+    box-shadow: 4px 4px 0 0 var(--shadow-color);
+}
+
+.brut-card-sm {
+    background-color: var(--surface);
+    color: var(--fg);
+    border: 2px solid var(--border-strong);
+    border-radius: var(--radius-brut);
+    box-shadow: 3px 3px 0 0 var(--shadow-color);
+}
+
+.brut-box {
+    border: var(--border-w) solid var(--border-strong);
+    border-radius: var(--radius-brut);
+    box-shadow: 4px 4px 0 0 var(--shadow-color);
+}
+
+.brut-press {
+    transition:
+        transform 90ms ease,
+        box-shadow 90ms ease,
+        background-color 90ms ease;
+}
+
+.brut-press:hover:not(:disabled):not([aria-disabled='true']) {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 0 var(--shadow-color);
+}
+
+.brut-press:active:not(:disabled):not([aria-disabled='true']) {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 0 var(--shadow-color);
+}
+
+.brut-input {
+    width: 100%;
+    background-color: var(--surface);
+    color: var(--fg);
+    border: 2.5px solid var(--border-strong);
+    border-radius: var(--radius-brut);
+    padding: 0.625rem 0.875rem;
+    font-size: 0.95rem;
+    min-height: 44px;
+}
+
+.brut-input::placeholder {
+    color: var(--fg-muted);
+    opacity: 0.8;
+}
+
+.brut-input:focus {
+    outline: none;
+    box-shadow: 3px 3px 0 0 var(--accent-yellow);
+    border-color: var(--border-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .brut-press {
+        transition: none;
+    }
+
+    .brut-press:hover:not(:disabled),
+    .brut-press:active:not(:disabled) {
+        transform: none;
+    }
+}

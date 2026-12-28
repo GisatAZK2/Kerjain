@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#FFD60A" />
+    <title>Sedang Offline — Kerjain</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #FFFDF5;
+            color: #0A0A0A;
+            font-family: system-ui, -apple-system, sans-serif;
+            padding: 1.25rem;
+        }
+        @media (prefers-color-scheme: dark) {
+            body { background: #000000; color: #F5F5F5; }
+            .card { background: #111111; border-color: #F5F5F5; box-shadow: 6px 6px 0 #FFD60A; }
+        }
+        .card {
+            max-width: 420px;
+            width: 100%;
+            background: #FFFFFF;
+            border: 3px solid #0A0A0A;
+            border-radius: 4px;
+            box-shadow: 6px 6px 0 #0A0A0A;
+            padding: 2rem;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: #FF5C8A;
+            color: #0A0A0A;
+            border: 2px solid #0A0A0A;
+            border-radius: 4px;
+            padding: 0.25rem 0.65rem;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        h1 { margin: 0 0 0.75rem; font-size: 1.75rem; }
+        p { margin: 0 0 1.5rem; font-size: 0.95rem; line-height: 1.5; opacity: 0.85; }
+        button {
+            cursor: pointer;
+            background: #FFD60A;
+            color: #0A0A0A;
+            border: 2.5px solid #0A0A0A;
+            border-radius: 4px;
+            box-shadow: 4px 4px 0 #0A0A0A;
+            padding: 0.75rem 1.25rem;
+            font-weight: 800;
+            font-size: 0.95rem;
+        }
+        button:active { transform: translate(4px, 4px); box-shadow: none; }
+    </style>
+</head>
+<body>
+    <main class="card">
+        <span class="badge">Offline</span>
+        <h1>Kamu sedang tidak terhubung</h1>
+        <p>Koneksi internet terputus sementara. Periksa sinyal atau Wi-Fi, lalu coba muat ulang untuk membuka tugas terbaru.</p>
+        <button type="button" onclick="window.location.reload()">Coba Muat Ulang</button>
+    </main>
+</body>
+</html>
