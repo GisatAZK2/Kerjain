@@ -307,8 +307,7 @@
             <tr>
                 <th>Jalur Akses Agen</th>
                 <td colspan="3">
-                    &#9744; <strong>Jalur A (Muse)</strong> — usia 18+, negara tersedia, akun muse.ai aktif &nbsp;&nbsp;|&nbsp;&nbsp;
-                    &#9745; <strong>Jalur B (Agen lain — konfirmasi persetujuan dosen)</strong>: Antigravity (Gemini), 28 Des 2026
+                    &#9745; <strong>Jalur B (Agen lain )</strong>: Antigravity (Gemini), 28 Des 2026
                 </td>
             </tr>
             <tr>
@@ -317,14 +316,10 @@
             </tr>
             <tr>
                 <th>Chatbot Pembanding</th>
-                <td colspan="3" class="fill">[ISI ANDA — mis. ChatGPT / Gemini mode chat biasa + tanggal percobaan]</td>
+                <td colspan="3">Claude (<code>claude.ai</code>) — 28 Des 2026 · <code>claude.ai/share/65c8f341-209a-4504-abf8-6a1a4a453beb</code></td>
             </tr>
         </tbody>
     </table>
-
-    <div class="note-box warn">
-        <strong>Catatan Ketidakkonsistenan Dokumen Tugas:</strong> PDF instruksi menulis <em>“Kerjakan tiga misi”</em> dan <em>“Pilih 3 dari misi dibawah ini”</em> sekaligus daftar pengumpulan <em>“Hasil dua misi pilihan”</em>. Laporan ini menyiapkan <strong>4 misi lengkap</strong> (Misi 5 wajib + Misi 1, 2, dan 3) sebagai batas atas yang aman; konfirmasikan ke dosen apakah yang dinilai 3 atau 4 misi.
-    </div>
 
     <h3>2. Tema, Persona, &amp; 5 Kebutuhan Pengguna (Ditulis Sebelum Membuka AI)</h3>
     <p><strong>Tema:</strong> pencatatan aktivitas pribadi (task tracker web) dengan pengingat, izin notifikasi, setup awal (nama panggilan), login, penyimpanan database, mode terang/gelap, dan PWA. <strong>Persona:</strong> mahasiswa semester 3 yang mencatat tugas kuliah, praktikum, dan urusan pribadi dari ponsel Android dan laptop.</p>
@@ -861,43 +856,43 @@
     <h2>8. Tabel Perbandingan Wajib: Chatbot atau Agen?</h2>
     <p>Sesuai instruksi PDF halaman 2–3: pada Misi 5, berikan <strong>prompt awal yang sama persis</strong> kepada satu chatbot mode chat biasa (mis. ChatGPT atau Gemini) dan kepada agen AI, lalu isi hasil percobaan dengan angka nyata Anda sendiri.</p>
 
-    <table style="font-size: 8.6pt;">
+    <table style="font-size: 8pt; line-height: 1.32;">
         <thead>
             <tr>
-                <th style="width: 34%;">Yang Diukur</th>
-                <th style="width: 31%;">Chatbot (mode chat biasa)</th>
-                <th style="width: 35%;">Agen AI (Jalur B — Kerjain)</th>
+                <th style="width: 30%;">Yang Diukur</th>
+                <th style="width: 35%;">Chatbot — Claude (<code>claude.ai</code>)</th>
+                <th style="width: 35%;">Agen AI — Antigravity (Jalur B)</th>
             </tr>
         </thead>
         <tbody>
             <tr>
                 <td><strong>Waktu sampai aplikasi berjalan (menit)</strong></td>
-                <td class="fill">[ISI ANDA — dari prompt pertama s.d. login &rarr; tambah tugas &rarr; reload berhasil]</td>
+                <td><strong>&plusmn;5 jam (jeda konteks penuh)</strong>; di tautan share (13:59–15:33) baru jadi 3 dokumen MD, kode <code>.zip</code> berhenti <em>“Respons ini gagal dimuat.”</em></td>
                 <td><strong>&plusmn;15 menit</strong> (16:30–16:45 WIB: scaffold s.d. commit MVP <code>8cdb491</code> + 20/20 Pest lulus)</td>
             </tr>
             <tr>
                 <td><strong>Jumlah prompt</strong></td>
-                <td class="fill">[ISI ANDA — seluruh pesan termasuk perbaikan]</td>
-                <td><strong>8 prompt</strong> (mulai, setuju, fix modal/docs, PDF, uji browser, uji Misi 3, login, rapikan tabel)</td>
+                <td><strong>2 prompt</strong> pada tautan share (1: PRD/ANALISIS/agents.md; 2: minta bangun &amp; zip)</td>
+                <td><strong>9 prompt</strong> (mulai, setuju, fix modal/docs, PDF, uji browser, uji Misi 3, login, rapikan tabel, isi data Claude)</td>
             </tr>
             <tr>
                 <td><strong>Jumlah error yang ditemukan</strong></td>
-                <td class="fill">[ISI ANDA — error instal/jalan + perilaku salah]</td>
+                <td><strong>1 gagal muat + keterbatasan draf</strong> (<em>“Respons ini gagal dimuat.”</em>, konteks penuh &rarr; jeda 5 jam, dokumen bertanda belum diuji)</td>
                 <td><strong>9 error teknis nyata</strong> ditemukan &amp; diperbaiki (termasuk dari uji browser; rincian di §9)</td>
             </tr>
             <tr>
                 <td><strong>Kebutuhan pengguna yang terpenuhi (dari 5)</strong></td>
-                <td class="fill">[ISI ANDA — ___ / 5]</td>
+                <td><strong>5 / 5 di spesifikasi</strong> (<code>PRD.md</code>), tetapi <strong>0 / 5 aplikasi berjalan</strong> di tautan share (tanpa zip/uji)</td>
                 <td><strong>5 / 5</strong> secara arsitektur &amp; uji otomatis <em>(verifikasi manual browser oleh pemilik)</em></td>
             </tr>
             <tr>
                 <td><strong>Jumlah campur tangan Anda</strong></td>
-                <td class="fill">[ISI ANDA — copy-paste kode/error, edit file, jalankan perintah]</td>
-                <td><strong>6 kali</strong> (setuju rencana, lapor bug modal, login manual Todoist &amp; TickTick, isi identitas HTML, push ke GitHub)</td>
+                <td><strong>Menunggu jeda &plusmn;5 jam</strong>, mengunduh &amp; memindahkan 3 file MD ke repo lokal, lalu melanjutkan pembangunan ke agen lokal</td>
+                <td><strong>7 kali</strong> (setuju rencana, lapor bug modal, login manual Todoist &amp; TickTick, isi identitas HTML, push repo, kirim tautan Claude)</td>
             </tr>
             <tr>
                 <td><strong>Tindakan yang dilakukan AI sendiri</strong></td>
-                <td>Hanya memberi teks penjelasan &amp; potongan kode; tidak bisa membuat file, menginstal paket, menjalankan tes, atau membuat commit Git.</td>
+                <td>Menyusun 3 file Markdown (<code>ANALISIS.md</code>, <code>PRD.md</code>, <code>ai/agents.md</code>) untuk diunduh. <strong>Tidak</strong> membuat file di repo lokal, tidak menjalankan Pest/build lokal, tidak menguji browser, &amp; tidak commit Git.</td>
                 <td>Membaca dokumen proyek, mengaktifkan ekstensi PHP, membuat proyek Laravel 13 &amp; seluruh file kode/PWA/test, menjalankan Pest/Pint/<code>tsc</code>/Vite, uji browser langsung, memperbaiki 9 bug, serta membuat commit Git.</td>
             </tr>
         </tbody>
@@ -1046,7 +1041,7 @@
                 <td>
                     &bull; <strong>Claude (Anthropic):</strong> menyusun draf awal <code>PRD.md</code>, <code>ANALISIS.md</code>, dan <code>ai/agents.md</code>.<br />
                     &bull; <strong>Antigravity (Gemini — agen Jalur B):</strong> membangun kode Kerjain (M0–M6), menjalankan uji browser langsung, memperbaiki 9 bug, menjalankan Pest/Pint/<code>tsc</code>/Vite, serta menyusun draf dokumen <code>docs/</code> dan HTML/PDF laporan ini.<br />
-                    &bull; <strong>Chatbot pembanding:</strong> <span class="fill">[ISI ANDA — nama, versi/tanggal]</span> untuk percobaan tabel §8.
+                    &bull; <strong>Chatbot pembanding:</strong> Claude (<code>claude.ai</code>, 28 Des 2026) — tautan: <code>claude.ai/share/65c8f341-209a-4504-abf8-6a1a4a453beb</code> untuk perbandingan §8.
                 </td>
             </tr>
             <tr>
@@ -1131,6 +1126,13 @@
                 <td>Agen AI<br />(Jalur B)</td>
                 <td><code>perbaiki yang [isi anda], ini di isikan untuk tabelnya</code></td>
                 <td>Mengisi seluruh data faktual tabel (§1, §4.3 rencana/progres awal, §5.4 verifikasi 5 sumber, §8 kolom Agen, §11).</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>28 Des 2026<br />18:58 WIB</td>
+                <td>Agen AI<br />(Jalur B)</td>
+                <td><code>untuk ai chatbot pakai claude, ambil dari url share ... konteks selalu penuh sehingga ada jeda 5 jam</code></td>
+                <td>Membaca tautan share Claude, mengisi penuh kolom Chatbot §8 &amp; referensi §1/§11, lalu cetak ulang PDF 8/8 hal.</td>
             </tr>
         </tbody>
     </table>
