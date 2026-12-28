@@ -42,7 +42,8 @@ export default function SettingsNotifications({
 
     const [supportState, setSupportState] = useState<PushSupportState>('default');
     const [hasLocalSub, setHasLocalSub] = useState(false);
-    const [busy, setBusy] = useState(false);
+    const [busyAction, setBusyAction] = useState<'enable' | 'disable' | 'test' | null>(null);
+    const busy = busyAction !== null;
     const [feedback, setFeedback] = useState<string>('');
     const [showIosGuide, setShowIosGuide] = useState(false);
 
@@ -57,7 +58,7 @@ export default function SettingsNotifications({
 
     // Dipanggil LANGSUNG dari event klik pengguna (syarat Safari/iOS).
     const handleEnable = async () => {
-        setBusy(true);
+        setBusyAction('enable');
         setFeedback('');
         try {
             const key = getVapidPublicKey(vapidPublicKey);
@@ -76,12 +77,12 @@ export default function SettingsNotifications({
         } catch {
             setFeedback('Gagal mengaktifkan notifikasi. Pastikan memakai HTTPS atau localhost.');
         } finally {
-            setBusy(false);
+            setBusyAction(null);
         }
     };
 
     const handleDisable = async () => {
-        setBusy(true);
+        setBusyAction('disable');
         setFeedback('');
         try {
             await disablePushNotifications();
@@ -91,19 +92,19 @@ export default function SettingsNotifications({
         } catch {
             setFeedback('Gagal mematikan langganan.');
         } finally {
-            setBusy(false);
+            setBusyAction(null);
         }
     };
 
     const handleTest = async () => {
-        setBusy(true);
+        setBusyAction('test');
         setFeedback('');
         try {
             const result = await sendTestPushNotification();
             setFeedback(result.message);
             router.reload({ only: ['notifications', 'unreadNotificationsCount'] });
         } finally {
-            setBusy(false);
+            setBusyAction(null);
         }
     };
 
@@ -160,20 +161,20 @@ export default function SettingsNotifications({
                         {supportState !== 'unsupported' && !hasLocalSub && (
                             <BrutButton tone="yellow" isDisabled={busy} onPress={handleEnable}>
                                 <Bell className="h-4 w-4" />
-                                {busy ? 'Memproses...' : 'Aktifkan notifikasi'}
+                                {busyAction === 'enable' ? 'Memproses...' : 'Aktifkan notifikasi'}
                             </BrutButton>
                         )}
 
                         {hasLocalSub && (
                             <BrutButton tone="surface" isDisabled={busy} onPress={handleDisable}>
                                 <BellOff className="h-4 w-4" />
-                                Matikan notifikasi
+                                {busyAction === 'disable' ? 'Memproses...' : 'Matikan notifikasi'}
                             </BrutButton>
                         )}
 
                         <BrutButton tone="green" isDisabled={busy} onPress={handleTest}>
                             <Send className="h-4 w-4" />
-                            Kirim notifikasi tes
+                            {busyAction === 'test' ? 'Mengirim...' : 'Kirim notifikasi tes'}
                         </BrutButton>
                     </div>
 

@@ -42,7 +42,7 @@ class PushController extends Controller
     {
         $user = $request->user();
 
-        $user->notify(new TaskReminder(
+        $user->notifyNow(new TaskReminder(
             title: 'Tes Notifikasi Kerjain',
             body: 'Mantap! Pengingat tugas akan muncul seperti ini.',
             url: '/today',

@@ -128,7 +128,7 @@ export default function Welcome() {
             <section className="border-t-[3px] border-border-strong bg-surface-muted py-12 sm:py-16">
                 <div className="mx-auto max-w-6xl px-4 sm:px-6">
                     <h2 className="mb-8 font-display text-2xl font-bold sm:text-3xl">
-                        Fokus pada tiga hal penting.
+                        Fokus pada empat hal penting.
                     </h2>
                     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
                         {features.map((item) => {

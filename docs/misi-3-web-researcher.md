@@ -22,12 +22,12 @@
 | Kriteria | **Todoist** | **TickTick** | **Notion** | **Microsoft To Do** | **Motion** |
 |---|---|---|---|---|---|
 | **Jenis produk** | Pengelola tugas murni | Tugas + kalender + kebiasaan + Pomodoro | Ruang kerja dokumen & database serba bisa | Daftar tugas ringan | Penjadwal otomatis berbasis AI + proyek |
-| **Harga (individu)** | Gratis; Pro ±\$5/bln (tahunan) / ±\$7 (bulanan)* | Gratis; Premium ±\$35,99/thn (±\$2,99/bln)* | Gratis; AI penuh & Custom Agents di paket berbayar/Business* | Gratis | ±\$29/bln (tahunan) – ±\$49/bln (bulanan), tanpa paket gratis* |
-| **Pengingat** | Gratis: otomatis jika ada tanggal+jam; **kustom/lokasi/berulang = Pro** | Ada di gratis; Premium menambah opsi lanjutan | Bukan fokus utama pengingat (perlu verifikasi sendiri) | Ada, sederhana | Lewat penjadwalan otomatis ke kalender |
-| **Dukungan AI** | AI Assist (Pro); voice capture (Ramble) di gratis | Lebih terbatas dibanding Todoist (menurut ulasan) | Notion AI & Custom Agents (berbasis kredit) | Minimal / tidak menonjol | Inti produk: auto-scheduling & AI chat |
+| **Harga (individu)** | Gratis; Pro \$5/bln (tahunan \$60/thn) / \$7 (bulanan) | Gratis; Premium **\$49,99/thn (≈\$4,17/bln)** *(dikoreksi dari draf awal \$35,99)* | Gratis; AI penuh & Custom Agents di paket berbayar/Business* | Gratis | ±\$29/bln (tahunan) – ±\$49/bln (bulanan), tanpa paket gratis* |
+| **Pengingat** | Gratis: otomatis jika ada tanggal+jam; **kustom/lokasi/berulang = Pro** | Gratis: **maks. 2 pengingat/tugas**; Premium: maks. 5 + email reminder | Bukan fokus utama pengingat (perlu verifikasi sendiri) | Ada, sederhana | Lewat penjadwalan otomatis ke kalender |
+| **Dukungan AI** | AI Assist (Pro); AI task capture (10 sesi/bln di gratis) | Terbatas di gratis; AI Assistant di Premium | Notion AI & Custom Agents (berbasis kredit) | Minimal / tidak menonjol | Inti produk: auto-scheduling & AI chat |
 | **Platform** | Web, iOS, Android, desktop, ekstensi browser | Web, mobile, desktop | Web, mobile, desktop | Web, mobile, desktop | Web, mobile |
 | **Kelebihan utama** | Input bahasa natural sangat cepat, bersih, banyak integrasi | All-in-one terjangkau (kalender, kebiasaan, Pomodoro) | Sangat fleksibel untuk database, catatan, dan proyek | Gratis penuh, terintegrasi ekosistem Microsoft | Menjadwalkan dan menggeser tugas otomatis saat rencana berubah |
-| **Kekurangan utama** | Batas paket gratis (mis. jumlah proyek/filter); harga sempat naik | Batas daftar/tugas di paket gratis; integrasi lebih sedikit | Setup awal agak rumit; kurang ringkas untuk catat cepat | Fitur dasar; kustomisasi & identitas visual terbatas | Mahal; antarmuka kompleks untuk kebutuhan pribadi sederhana |
+| **Kekurangan utama** | Batas gratis (5 proyek, 3 filter, riwayat 1 minggu); pengingat kustom = Pro | Batas gratis (9 daftar, 99 tugas/daftar, 19 checklist/tugas, 5 habits, 2 pengingat/tugas) | Setup awal agak rumit; kurang ringkas untuk catat cepat | Fitur dasar; kustomisasi & identitas visual terbatas | Mahal; antarmuka kompleks untuk kebutuhan pribadi sederhana |
 
 *\*Angka harga indikatif per catatan riset `ANALISIS.md` §3 — wajib diverifikasi ulang di situs resmi dengan tanggal akses.*
 

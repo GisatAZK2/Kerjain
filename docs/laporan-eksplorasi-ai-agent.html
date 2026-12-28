@@ -685,8 +685,8 @@
             </tr>
             <tr>
                 <td><strong>Harga (individu)*</strong></td>
-                <td>Gratis; Pro &plusmn;$5/bln (tahunan) / &plusmn;$7 (bulanan)</td>
-                <td>Gratis; Premium &plusmn;$35,99/thn (&plusmn;$2,99/bln)</td>
+                <td>Gratis; Pro $5/bln (tahunan) / $7 (bulanan)</td>
+                <td>Gratis; Premium <strong>$49,99/thn (&plusmn;$4,17/bln)</strong> <em>(dikoreksi dari $35,99)</em></td>
                 <td>Gratis; AI penuh &amp; agen di paket berbayar</td>
                 <td>Gratis penuh</td>
                 <td>&plusmn;$29/bln (tahunan) – &plusmn;$49/bln (bulanan); tanpa gratis</td>
@@ -694,15 +694,15 @@
             <tr>
                 <td><strong>Pengingat</strong></td>
                 <td>Gratis: otomatis bila tanggal+jam; kustom/lokasi/berulang = Pro</td>
-                <td>Ada di gratis; opsi lanjutan di Premium</td>
+                <td>Gratis: <strong>maks. 2 pengingat/tugas</strong>; Premium: maks. 5 + email</td>
                 <td>Bukan fokus utama pengingat (cek sendiri)</td>
                 <td>Ada, sederhana</td>
                 <td>Lewat penjadwalan otomatis ke kalender</td>
             </tr>
             <tr>
                 <td><strong>AI</strong></td>
-                <td>AI Assist (Pro); voice capture (Ramble) di gratis</td>
-                <td>Lebih terbatas dibanding Todoist</td>
+                <td>AI Assist (Pro); AI capture (10 sesi/bln di gratis)</td>
+                <td>Terbatas di gratis; AI Assistant di Premium</td>
                 <td>Notion AI &amp; Custom Agents (kredit)</td>
                 <td>Minimal / tidak menonjol</td>
                 <td>Inti produk: auto-scheduling &amp; AI chat</td>
@@ -878,12 +878,12 @@
             <tr>
                 <td><strong>Jumlah prompt</strong></td>
                 <td class="fill">[ISI ANDA — seluruh pesan termasuk perbaikan]</td>
-                <td><strong>3 prompt</strong> dalam sesi pembangunan ini (mulai, setuju rencana, perbaikan modal &amp; docs)</td>
+                <td><strong>5 prompt</strong> (mulai, setuju rencana, fix modal &amp; docs, buat PDF, uji browser &amp; analisis)</td>
             </tr>
             <tr>
                 <td><strong>Jumlah error yang ditemukan</strong></td>
                 <td class="fill">[ISI ANDA — error instal/jalan + perilaku salah]</td>
-                <td><strong>6 error teknis nyata</strong> ditemukan &amp; diperbaiki (rincian pada §9)</td>
+                <td><strong>9 error teknis nyata</strong> ditemukan &amp; diperbaiki (termasuk dari uji browser; rincian di §9)</td>
             </tr>
             <tr>
                 <td><strong>Kebutuhan pengguna yang terpenuhi (dari 5)</strong></td>
@@ -898,7 +898,7 @@
             <tr>
                 <td><strong>Tindakan yang dilakukan AI sendiri</strong></td>
                 <td>Hanya memberi teks penjelasan &amp; potongan kode; tidak bisa membuat file, menginstal paket, menjalankan tes, atau membuat commit Git.</td>
-                <td>Membaca dokumen proyek, mengaktifkan ekstensi PHP, membuat proyek Laravel 13 &amp; seluruh file kode/PWA/test, menjalankan Pest/Pint/<code>tsc</code>/Vite, memperbaiki 6 bug, serta membuat commit Git.</td>
+                <td>Membaca dokumen proyek, mengaktifkan ekstensi PHP, membuat proyek Laravel 13 &amp; seluruh file kode/PWA/test, menjalankan Pest/Pint/<code>tsc</code>/Vite, uji browser langsung, memperbaiki 9 bug, serta membuat commit Git.</td>
             </tr>
         </tbody>
     </table>
@@ -953,10 +953,10 @@
 
 <!-- ==================== HALAMAN 7 ==================== -->
 <section class="page">
-    <h2 class="pink">9. Kesalahan AI yang Ditemukan &amp; Perbaikannya (6 Kasus Nyata)</h2>
-    <p>Syarat PDF minimal <strong>3 kesalahan AI</strong> beserta perbaikannya. Berikut <strong>6 kesalahan nyata</strong> yang benar-benar terjadi selama pembangunan proyek Kerjain:</p>
+    <h2 class="pink">9. Kesalahan AI yang Ditemukan &amp; Perbaikannya (9 Kasus Nyata)</h2>
+    <p>Syarat PDF minimal <strong>3 kesalahan AI</strong> beserta perbaikannya. Berikut <strong>9 kesalahan nyata</strong> yang benar-benar terjadi selama pembangunan &amp; uji browser langsung proyek Kerjain:</p>
 
-    <table class="tbl-compact">
+    <table class="tbl-compact" style="font-size: 7.05pt; line-height: 1.28;">
         <thead>
             <tr>
                 <th style="width: 4%;">#</th>
@@ -1007,13 +1007,34 @@
                 <td><strong>Modal <code>TaskModal</code> tidak bisa di-scroll &amp; tombol <code>X</code> di tengah</strong></td>
                 <td>Temuan langsung pemilik saat menguji UI di browser</td>
                 <td>Tombol simpan tak terjangkau &amp; tampilan header rusak</td>
-                <td>Diperbaiki dengan menjaga rantai <code>flex min-h-0 flex-1 flex-col overflow-hidden</code> pada <code>&lt;form&gt;</code>, <code>overflow-y-auto</code> pada <code>Modal.Body</code>, dan <code>flex-row justify-between</code> + <code>ml-auto shrink-0</code> untuk tombol <code>X</code> (commit <code>931d734</code>).</td>
+                <td>Rantai <code>flex min-h-0 flex-1 flex-col</code> + <code>overflow-y-auto</code> + <code>flex-row justify-between</code>; <strong>lulus uji ulang browser</strong> desktop, 1280&times;600 &amp; mobile 390&times;844 (commit <code>931d734</code>).</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td><strong><code>/offline</code> tak terbaca di mode gelap</strong> (teks putih di atas kartu putih)</td>
+                <td>Uji browser otomatis agen QA (<code>127.0.0.1:8000/offline</code>)</td>
+                <td>Halaman fallback offline nyaris tidak terlihat</td>
+                <td>Memindahkan aturan dark mode setelah <code>.card</code> + membaca <code>kerjain-theme</code> di <code>localStorage</code> pada <code>public/offline.html</code>.</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td><strong>Kotak masuk notifikasi tidak langsung muncul</strong> setelah klik tes push</td>
+                <td>Uji browser di <code>/settings/notifications</code></td>
+                <td>Pengguna harus reload penuh; tombol lain ikut menampilkan “Memproses...”</td>
+                <td><code>PushController::test()</code> memakai <code>notifyNow()</code> + memisahkan state <code>busyAction</code> per tombol.</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td><strong>Dropdown filter <code>/tasks</code> terpotong</strong> (<code>Semua sta</code>, <code>Semua pri</code>)</td>
+                <td>Uji browser di lebar desktop 1280px</td>
+                <td>Label filter sulit dibaca</td>
+                <td>Mengubah layout filter menjadi 2 baris (pencarian penuh + grid select lebar penuh). Sekaligus memperbaiki teks beranda “tiga” &rarr; “empat hal penting”.</td>
             </tr>
         </tbody>
     </table>
 
     <h3>10. Kesimpulan</h3>
-    <div class="write-box" style="min-height: 62px;">
+    <div class="write-box" style="min-height: 44px; padding: 5px 8px;">
         [ISI ANDA — 2–4 kalimat kesimpulan pribadi Anda: apa pelajaran terbesar dari menggunakan agen AI untuk proyek nyata, mengapa pengujian otomatis &amp; pemeriksaan manusia tetap wajib, serta kesiapan Anda menjelaskan keputusan teknis di kelas.]
     </div>
 
@@ -1024,7 +1045,7 @@
                 <th style="width: 30%;">Alat AI yang dipakai</th>
                 <td>
                     &bull; <strong>Claude (Anthropic):</strong> menyusun draf awal <code>PRD.md</code>, <code>ANALISIS.md</code>, dan <code>ai/agents.md</code>.<br />
-                    &bull; <strong>Antigravity (Gemini — agen Jalur B):</strong> membangun kode Kerjain (M0–M6), memperbaiki 6 bug termasuk modal, menjalankan Pest/Pint/<code>tsc</code>/Vite, serta menyusun draf dokumen <code>docs/</code> dan HTML laporan ini.<br />
+                    &bull; <strong>Antigravity (Gemini — agen Jalur B):</strong> membangun kode Kerjain (M0–M6), menjalankan uji browser langsung, memperbaiki 9 bug, menjalankan Pest/Pint/<code>tsc</code>/Vite, serta menyusun draf dokumen <code>docs/</code> dan HTML/PDF laporan ini.<br />
                     &bull; <strong>Chatbot pembanding:</strong> <span class="fill">[ISI ANDA — nama, versi/tanggal]</span> untuk percobaan tabel §8.
                 </td>
             </tr>
@@ -1040,7 +1061,7 @@
         <li><span class="box-check"></span> Identitas &amp; jalur akses (A/B) sudah dilengkapi</li>
         <li><span class="box-check done"></span> Tema, 5 kebutuhan pengguna, dan hasil misi (1, 2, 3, 5) tersusun dalam PDF &le; 8 halaman</li>
         <li><span class="box-check done"></span> Tabel perbandingan <em>Chatbot atau Agen?</em> (6 baris persis PDF) tersedia</li>
-        <li><span class="box-check done"></span> Minimal 3 kesalahan AI + perbaikannya (6 kasus nyata tercatat)</li>
+        <li><span class="box-check done"></span> Minimal 3 kesalahan AI + perbaikannya (9 kasus nyata tercatat)</li>
         <li><span class="box-check"></span> Tautan repo GitHub Misi 5 + hash commit 1 fitur manual tanpa AI</li>
         <li><span class="box-check"></span> Seluruh kolom <code>[ISI ANDA]</code> sudah diisi dengan bukti asli &amp; screenshot terlampir</li>
     </ul>

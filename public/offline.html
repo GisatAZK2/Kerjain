@@ -18,14 +18,11 @@
             font-family: system-ui, -apple-system, sans-serif;
             padding: 1.25rem;
         }
-        @media (prefers-color-scheme: dark) {
-            body { background: #000000; color: #F5F5F5; }
-            .card { background: #111111; border-color: #F5F5F5; box-shadow: 6px 6px 0 #FFD60A; }
-        }
         .card {
             max-width: 420px;
             width: 100%;
             background: #FFFFFF;
+            color: #0A0A0A;
             border: 3px solid #0A0A0A;
             border-radius: 4px;
             box-shadow: 6px 6px 0 #0A0A0A;
@@ -45,7 +42,7 @@
             margin-bottom: 1rem;
         }
         h1 { margin: 0 0 0.75rem; font-size: 1.75rem; }
-        p { margin: 0 0 1.5rem; font-size: 0.95rem; line-height: 1.5; opacity: 0.85; }
+        p { margin: 0 0 1.5rem; font-size: 0.95rem; line-height: 1.5; opacity: 0.88; }
         button {
             cursor: pointer;
             background: #FFD60A;
@@ -58,7 +55,23 @@
             font-size: 0.95rem;
         }
         button:active { transform: translate(4px, 4px); box-shadow: none; }
+
+        /* Mode gelap harus diletakkan SETELAH .card agar tidak tertimpa cascade */
+        html.dark body { background: #000000; color: #F5F5F5; }
+        html.dark .card { background: #111111; color: #F5F5F5; border-color: #F5F5F5; box-shadow: 6px 6px 0 #FFD60A; }
+        html.dark button { border-color: #F5F5F5; box-shadow: 4px 4px 0 #FFD60A; }
     </style>
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('kerjain-theme') || 'system';
+                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+                if (saved === 'dark' || (saved === 'system' && prefersDark)) {
+                    document.documentElement.classList.add('dark');
+                }
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
     <main class="card">

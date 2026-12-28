@@ -143,15 +143,15 @@ export default function TasksIndex({
                 )}
 
                 {/* Cari + Status + Prioritas + Urutan */}
-                <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
-                    <form onSubmit={handleSearchSubmit} className="relative md:col-span-5">
+                <div className="space-y-3">
+                    <form onSubmit={handleSearchSubmit} className="relative">
                         <input
                             type="search"
                             aria-label="Cari tugas"
                             placeholder="Cari judul, catatan, label..."
                             value={searchText}
                             onChange={(e) => setSearchText(e.target.value)}
-                            className="brut-input pr-11"
+                            className="brut-input pr-12"
                         />
                         <button
                             type="submit"
@@ -162,7 +162,7 @@ export default function TasksIndex({
                         </button>
                     </form>
 
-                    <div className="md:col-span-2">
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-[1fr_1fr_1.2fr_auto]">
                         <select
                             aria-label="Filter status"
                             value={filters.status}
@@ -174,9 +174,7 @@ export default function TasksIndex({
                             <option value="doing">Dikerjakan</option>
                             <option value="done">Selesai</option>
                         </select>
-                    </div>
 
-                    <div className="md:col-span-2">
                         <select
                             aria-label="Filter prioritas"
                             value={filters.priority}
@@ -188,9 +186,7 @@ export default function TasksIndex({
                             <option value="medium">Sedang</option>
                             <option value="low">Rendah</option>
                         </select>
-                    </div>
 
-                    <div className="flex gap-2 md:col-span-3">
                         <select
                             aria-label="Urutkan tugas"
                             value={filters.sort}
@@ -201,14 +197,16 @@ export default function TasksIndex({
                             <option value="priority">Prioritas</option>
                             <option value="newest">Terbaru</option>
                         </select>
+
                         <button
                             type="button"
                             onClick={resetFilters}
                             aria-label="Reset filter"
                             title="Reset filter"
-                            className="flex min-h-[44px] w-11 shrink-0 cursor-pointer items-center justify-center rounded-[4px] border-2 border-border-strong bg-surface-muted"
+                            className="flex min-h-[44px] w-full md:w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[4px] border-2 border-border-strong bg-surface-muted px-3 text-xs font-bold"
                         >
                             <RotateCcw className="h-4 w-4" />
+                            <span className="md:hidden">Reset</span>
                         </button>
                     </div>
                 </div>

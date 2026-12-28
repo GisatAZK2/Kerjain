@@ -35,7 +35,7 @@ Alur standar Web Push terdiri dari lima tahap:
 
 | Aspek | Temuan Teknis | Implikasi Desain di Kerjain |
 |---|---|---|
-| **iOS / iPadOS** | Web Push di Safari iOS/iPadOS didukung sejak versi **16.4**, **hanya jika web app sudah ditambahkan ke Layar Utama** (*Home Screen / standalone*). | Deteksi perangkat iOS non-standalone dan tampilkan panduan *"Bagikan → Tambah ke Layar Utama"* (diimplementasikan di `settings/notifications.tsx`). |
+| **iOS / iPadOS** | Web Push di Safari iOS/iPadOS didukung sejak versi **16.4**, **hanya jika web app sudah ditambahkan ke Layar Utama** (*Home Screen / standalone*). Tidak memerlukan Apple Developer Program berbayar; namun **silent/invisible push dilarang** (izin dicabut bila SW tidak langsung menampilkan notifikasi). | Deteksi perangkat iOS non-standalone dan tampilkan panduan *"Bagikan → Tambah ke Layar Utama"* (diimplementasikan di `settings/notifications.tsx`). |
 | **Gestur pengguna** | Permintaan izin notifikasi harus dipicu interaksi langsung (mis. klik tombol), bukan otomatis saat halaman dimuat (terutama disyaratkan Safari). | Alur 2 langkah: penjelasan ramah → tombol **"Aktifkan notifikasi"**. |
 | **HTTPS** | Service Worker dan Push API hanya berjalan di `https://` atau `localhost` (untuk pengembangan lokal). | Demo lokal memakai `http://localhost:8000`; produksi wajib HTTPS. |
 | **Izin ditolak** | Jika pengguna memblokir izin, aplikasi tidak bisa memunculkan popup izin lagi lewat JavaScript. | Sediakan petunjuk membuka pengaturan browser + **kotak masuk notifikasi dalam aplikasi** (`database` channel) sebagai cadangan. |
