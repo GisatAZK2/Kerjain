@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laporan Eksplorasi AI Agent — Kerjain</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 11mm 13mm 13mm 13mm;
+            @bottom-left {
+                content: "Eksplorasi AI Agent — Proyek Kerjain (@POLMIND)";
+                font-size: 7.5pt;
+                color: #555;
+                font-family: "Segoe UI", Arial, sans-serif;
+            }
+            @bottom-right {
+                content: "Halaman " counter(page) " / " counter(pages);
+                font-size: 7.5pt;
+                font-weight: 700;
+                color: #111;
+                font-family: "Segoe UI", Arial, sans-serif;
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: "Segoe UI", Inter, Arial, sans-serif;
+            font-size: 8.5pt;
+            line-height: 1.38;
+            color: #111111;
+            background: #ffffff;
+        }
+
+        .page {
+            page-break-after: always;
+        }
+
+        .page:last-child {
+            page-break-after: auto;
+        }
+
+        /* Header / Cover Banner */
+        .hero-box {
+            border: 2.5px solid #0a0a0a;
+            background: #ffd60a;
+            box-shadow: 4px 4px 0 #0a0a0a;
+            padding: 11px 14px;
+            margin-bottom: 10px;
+        }
+
+        .hero-kicker {
+            display: inline-block;
+            font-size: 7.5pt;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background: #0a0a0a;
+            color: #ffd60a;
+            padding: 2px 7px;
+            margin-bottom: 6px;
+        }
+
+        .hero-box h1 {
+            margin: 0 0 4px;
+            font-size: 18pt;
+            line-height: 1.15;
+            font-weight: 800;
+            color: #0a0a0a;
+        }
+
+        .hero-box p {
+            margin: 0;
+            font-size: 9pt;
+            color: #0a0a0a;
+        }
+
+        h2 {
+            margin: 0 0 8px;
+            padding: 4px 9px;
+            font-size: 11.5pt;
+            font-weight: 800;
+            background: #ffd60a;
+            color: #0a0a0a;
+            border: 2px solid #0a0a0a;
+            box-shadow: 3px 3px 0 #0a0a0a;
+        }
+
+        h2.pink {
+            background: #ff5c8a;
+        }
+
+        h2.green {
+            background: #3ddc84;
+        }
+
+        h2.blue {
+            background: #4d7cff;
+            color: #0a0a0a;
+        }
+
+        h3 {
+            margin: 8px 0 4px;
+            font-size: 9.2pt;
+            font-weight: 800;
+            color: #0a0a0a;
+            border-bottom: 1.5px solid #0a0a0a;
+            padding-bottom: 2px;
+        }
+
+        p {
+            margin: 4px 0 6px;
+        }
+
+        ul, ol {
+            margin: 3px 0 7px;
+            padding-left: 18px;
+        }
+
+        li {
+            margin-bottom: 2px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 6px 0 9px;
+            font-size: 8pt;
+        }
+
+        th, td {
+            border: 1.2px solid #0a0a0a;
+            padding: 3.5px 5px;
+            vertical-align: top;
+            text-align: left;
+        }
+
+        th {
+            background: #f5f1e3;
+            font-weight: 800;
+            color: #0a0a0a;
+        }
+
+        .tbl-compact {
+            font-size: 7.4pt;
+        }
+
+        .tbl-compact th,
+        .tbl-compact td {
+            padding: 3.5px 4.5px;
+        }
+
+        .fill {
+            background: #fff9db;
+            font-style: italic;
+            color: #444;
+        }
+
+        .note-box {
+            border: 1.5px solid #0a0a0a;
+            background: #fffdf5;
+            border-left: 5px solid #0a0a0a;
+            padding: 6px 9px;
+            margin: 6px 0 9px;
+            font-size: 8pt;
+        }
+
+        .note-box.warn {
+            background: #fff0f4;
+            border-left-color: #ff5c8a;
+        }
+
+        .grid-2 {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            border-spacing: 8px 0;
+            margin: 0 -8px;
+        }
+
+        .col {
+            display: table-cell;
+            vertical-align: top;
+            width: 50%;
+        }
+
+        .stat-row {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+            border-spacing: 6px 0;
+            margin: 6px -6px 10px;
+        }
+
+        .stat-card {
+            display: table-cell;
+            border: 2px solid #0a0a0a;
+            box-shadow: 3px 3px 0 #0a0a0a;
+            padding: 6px 8px;
+            text-align: center;
+            background: #ffffff;
+        }
+
+        .stat-card .num {
+            font-size: 13pt;
+            font-weight: 800;
+            line-height: 1.1;
+        }
+
+        .stat-card .lbl {
+            font-size: 7pt;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #333;
+        }
+
+        .stat-card.yellow { background: #ffd60a; }
+        .stat-card.green { background: #3ddc84; }
+        .stat-card.pink { background: #ff5c8a; }
+        .stat-card.blue { background: #4d7cff; }
+
+        code {
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 7.6pt;
+            background: #f2efe4;
+            padding: 0 3px;
+            border-radius: 2px;
+        }
+
+        .write-box {
+            border: 1.5px dashed #0a0a0a;
+            background: #fff9db;
+            min-height: 54px;
+            padding: 7px 9px;
+            font-size: 8pt;
+            color: #444;
+            font-style: italic;
+            margin: 5px 0 8px;
+        }
+
+        .appendix-tag {
+            display: inline-block;
+            background: #0a0a0a;
+            color: #ffffff;
+            font-size: 7.2pt;
+            font-weight: 800;
+            padding: 2px 6px;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+        }
+
+        .checklist {
+            list-style: none;
+            padding-left: 0;
+            margin: 4px 0;
+        }
+
+        .checklist li {
+            margin-bottom: 2.5px;
+            font-size: 8pt;
+        }
+
+        .box-check {
+            display: inline-block;
+            width: 9px;
+            height: 9px;
+            border: 1.2px solid #0a0a0a;
+            margin-right: 5px;
+            vertical-align: -1px;
+        }
+
+        .box-check.done {
+            background: #3ddc84;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== HALAMAN 1 ==================== -->
+<section class="page">
+    <div class="hero-box">
+        <div class="hero-kicker">Laporan Individu • @POLMIND • 23 Des 2026</div>
+        <h1>Eksplorasi AI Agent dengan Muse atau AI Agent Lain</h1>
+        <p><strong>Tema Proyek:</strong> Kerjain — Task Tracker Pribadi Berbasis Web (PWA) dengan Pengingat</p>
+    </div>
+
+    <h3>1. Identitas Mahasiswa &amp; Jalur Akses</h3>
+    <table>
+        <tbody>
+            <tr>
+                <th style="width: 28%;">Nama Mahasiswa</th>
+                <td class="fill" style="width: 32%;">[ISI ANDA]</td>
+                <th style="width: 18%;">NIM</th>
+                <td class="fill" style="width: 22%;">[ISI ANDA]</td>
+            </tr>
+            <tr>
+                <th>Program Studi / Kelas</th>
+                <td class="fill">[ISI ANDA]</td>
+                <th>Tanggal</th>
+                <td>28 Desember 2026</td>
+            </tr>
+            <tr>
+                <th>Jalur Akses Agen</th>
+                <td colspan="3">
+                    &#9744; <strong>Jalur A (Muse)</strong> — usia 18+, negara tersedia, akun muse.ai aktif &nbsp;&nbsp;|&nbsp;&nbsp;
+                    &#9744; <strong>Jalur B (Agen lain yang disetujui dosen)</strong>: <span class="fill">[ISI NAMA AGEN &amp; TANGGAL]</span>
+                </td>
+            </tr>
+            <tr>
+                <th>Tautan Repo GitHub (Misi 5)</th>
+                <td colspan="3" class="fill">[ISI ANDA — URL repositori GitHub proyek Kerjain]</td>
+            </tr>
+            <tr>
+                <th>Chatbot Pembanding</th>
+                <td colspan="3" class="fill">[ISI ANDA — mis. ChatGPT / Gemini mode chat biasa + tanggal percobaan]</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note-box warn">
+        <strong>Catatan Ketidakkonsistenan Dokumen Tugas:</strong> PDF instruksi menulis <em>“Kerjakan tiga misi”</em> dan <em>“Pilih 3 dari misi dibawah ini”</em> sekaligus daftar pengumpulan <em>“Hasil dua misi pilihan”</em>. Laporan ini menyiapkan <strong>4 misi lengkap</strong> (Misi 5 wajib + Misi 1, 2, dan 3) sebagai batas atas yang aman; konfirmasikan ke dosen apakah yang dinilai 3 atau 4 misi.
+    </div>
+
+    <h3>2. Tema, Persona, &amp; 5 Kebutuhan Pengguna (Ditulis Sebelum Membuka AI)</h3>
+    <p><strong>Tema:</strong> pencatatan aktivitas pribadi (task tracker web) dengan pengingat, izin notifikasi, setup awal (nama panggilan), login, penyimpanan database, mode terang/gelap, dan PWA. <strong>Persona:</strong> mahasiswa semester 3 yang mencatat tugas kuliah, praktikum, dan urusan pribadi dari ponsel Android dan laptop.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 6%;">Kode</th>
+                <th style="width: 30%;">Kebutuhan Pengguna</th>
+                <th style="width: 30%;">Alasan Penting</th>
+                <th style="width: 34%;">Pemenuhan pada Kerjain</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>K1</strong></td>
+                <td>Catat aktivitas cepat (&le; 10 detik per tugas)</td>
+                <td>Pencatatan yang rumit cepat ditinggalkan pengguna</td>
+                <td>Modal tambah cepat HeroUI v3 (<code>TaskModal.tsx</code>), fokus judul otomatis, Enter menyimpan, selesai 1 klik (FR-03, FR-04)</td>
+            </tr>
+            <tr>
+                <td><strong>K2</strong></td>
+                <td>Diingatkan sebelum tenggat lewat notifikasi</td>
+                <td>Menjawab inti masalah “sering lupa tenggat kecil”</td>
+                <td>Tabel <code>reminders</code>, scheduler atomik tiap menit, Web Push + kotak masuk <code>database</code> (FR-06 s.d. FR-09)</td>
+            </tr>
+            <tr>
+                <td><strong>K3</strong></td>
+                <td>Lihat tugas hari ini dan minggu ini</td>
+                <td>Memudahkan penentuan prioritas harian</td>
+                <td>Dashboard <code>/today</code> &amp; filter tanggal (hari ini, besok, 7 hari, terlambat, kustom) sesuai zona waktu pengguna (FR-05, FR-10)</td>
+            </tr>
+            <tr>
+                <td><strong>K4</strong></td>
+                <td>Data aman, tidak hilang, lintas perangkat</td>
+                <td>Membangun kepercayaan untuk pemakaian harian</td>
+                <td>Laravel Fortify auth, SQLite/MySQL, <code>TaskPolicy</code> isolasi per pengguna, soft delete + undo (FR-01, FR-02)</td>
+            </tr>
+            <tr>
+                <td><strong>K5</strong></td>
+                <td>Nyaman di ponsel dan mata (PWA + mode gelap)</td>
+                <td>Dipakai tiap hari dari ponsel, sering malam hari</td>
+                <td><code>manifest.webmanifest</code>, <code>sw.js</code>, offline fallback, ikon 192/512/maskable, tema terang &amp; gelap hitam murni (FR-11, FR-12)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>3. Ringkasan Cakupan Misi dalam Laporan</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 10%;">Misi</th>
+                <th style="width: 24%;">Peran</th>
+                <th style="width: 22%;">Hasil</th>
+                <th style="width: 24%;">Bukti Kerja Wajib</th>
+                <th style="width: 20%;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Misi 1</strong></td>
+                <td>AI Personal Assistant</td>
+                <td>Personal Planner (7 hari + revisi)</td>
+                <td>Rencana vs kegiatan nyata</td>
+                <td>Jadwal siap; realisasi diisi pemilik</td>
+            </tr>
+            <tr>
+                <td><strong>Misi 2</strong></td>
+                <td>AI Research Assistant</td>
+                <td>Mini Research Report (±2 hal)</td>
+                <td>5 sumber dibuka &amp; dicek</td>
+                <td>Laporan siap; 5 sumber dicek pemilik</td>
+            </tr>
+            <tr>
+                <td><strong>Misi 3</strong></td>
+                <td>AI Web Researcher</td>
+                <td>Comparison Report (5 platform)</td>
+                <td>2 platform dicoba sendiri</td>
+                <td>Tabel siap; uji 2 gratis diisi pemilik</td>
+            </tr>
+            <tr>
+                <td><strong>Misi 5*</strong></td>
+                <td>AI Productivity Agent</td>
+                <td>Productivity System (Kerjain)</td>
+                <td>Repo GitHub + 1 fitur manual</td>
+                <td>MVP lulus 20/20 Pest; tunggu repo &amp; fitur manual</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note-box">
+        <strong>Aturan Kejujuran Data:</strong> Semua kolom berwarna kuning pucat bertanda <code>[ISI ANDA]</code> sengaja dikosongkan agar tidak ada data pribadi, tanggal akses, hasil coba platform, atau angka perbandingan chatbot yang dikarang oleh AI. Berkas sumber dapat diedit di <code>docs/laporan-eksplorasi-ai-agent.html</code> lalu dicetak ulang ke PDF.
+    </div>
+</section>
+
+<!-- ==================== HALAMAN 2 ==================== -->
+<section class="page">
+    <h2>4. Hasil Misi 1 — AI Personal Assistant (Personal Planner)</h2>
+    <p><strong>Tujuan:</strong> menyusun jadwal 7 hari liburan Nataru yang realistis untuk membangun &amp; memverifikasi proyek <strong>Kerjain</strong>, lalu merevisinya setelah terjadi perubahan mendadak pada Hari ke-3 dan ke-4. <strong>Kegiatan tetap harian (tidak boleh dihapus):</strong> 06:00–07:30 bangun/ibadah/sarapan · 12:00–13:00 ibadah &amp; makan siang · 15:15–15:45 ibadah sore · 18:00–19:30 ibadah/makan malam/keluarga · 23:00–06:00 tidur (7 jam).</p>
+
+    <h3>4.1 Jadwal Awal 7 Hari (Rencana Versi 1)</h3>
+    <table class="tbl-compact">
+        <thead>
+            <tr>
+                <th style="width: 13%;">Hari</th>
+                <th style="width: 28%;">Pagi (08:00–11:30)</th>
+                <th style="width: 31%;">Siang–Sore (13:30–17:30)</th>
+                <th style="width: 28%;">Malam (19:30–22:00)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Hari 1</strong><br />29 Des</td>
+                <td>Tulis 5 kebutuhan &amp; rapikan <code>PRD.md</code> (08:30–10:30)</td>
+                <td>Misi 5 (M0–M1): fondasi Laravel, DB, auth &amp; setup awal (13:30–16:00)</td>
+                <td>Catat realisasi Hari 1 &amp; uji login/setup lokal (19:30–20:30)</td>
+            </tr>
+            <tr>
+                <td><strong>Hari 2</strong><br />30 Des</td>
+                <td>Misi 5 (M2): CRUD tugas, filter zona waktu, dashboard (08:30–11:00)</td>
+                <td>Misi 3: tabel 5 platform &amp; coba gratis Todoist (13:30–15:15; 15:45–17:00)</td>
+                <td>Uji filter &amp; catat realisasi Hari 2 (19:30–20:30)</td>
+            </tr>
+            <tr>
+                <td><strong>Hari 3</strong><br />31 Des</td>
+                <td>Misi 5 (M3): tema neobrutalism terang/gelap &amp; beranda (08:30–11:00)</td>
+                <td>Misi 3: coba gratis TickTick &amp; koreksi tabel (13:30–15:15; 15:45–16:45)</td>
+                <td>Waktu bebas / malam tahun baru (20:00–22:00)</td>
+            </tr>
+            <tr>
+                <td><strong>Hari 4</strong><br />1 Jan</td>
+                <td>Istirahat &amp; baca 2 sumber Web Push Misi 2 (09:30–11:00)</td>
+                <td>Misi 5 (M4): manifest, <code>sw.js</code>, ikon &amp; offline page (14:00–16:30)</td>
+                <td>Baca 3 sumber tersisa Misi 2 &amp; isi verifikasi (19:30–21:00)</td>
+            </tr>
+            <tr>
+                <td><strong>Hari 5</strong><br />2 Jan</td>
+                <td>Misi 5 (M5): pengingat, scheduler atomik &amp; Web Push (08:30–11:00)</td>
+                <td>Misi 2: laporan 2 hal (13:30–15:15) &amp; uji push lokal (15:45–17:00)</td>
+                <td>Evaluasi mingguan &amp; catatan bug (19:30–20:30)</td>
+            </tr>
+            <tr>
+                <td><strong>Hari 6</strong><br />3 Jan</td>
+                <td>Misi 5 (M6): <strong>1 fitur manual tanpa AI</strong> + commit (08:30–10:30)</td>
+                <td>Uji banding <strong>Chatbot vs Agen</strong> + screenshot (13:30–17:00)</td>
+                <td>Rapikan log kesalahan AI &amp; materi presentasi (19:30–21:00)</td>
+            </tr>
+            <tr>
+                <td><strong>Hari 7</strong><br />4 Jan</td>
+                <td>Audit Lighthouse &amp; checklist uji manual PRD §10 (09:00–11:00)</td>
+                <td>Susun laporan PDF (&le; 8 hal) &amp; push repo GitHub (13:30–16:30)</td>
+                <td>Pemeriksaan akhir checklist pengumpulan (19:30–20:30)</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.2 Pemicu Perubahan Mendadak &amp; Jadwal Revisi (Hari 3–5)</h3>
+    <p><strong>Skenario perubahan:</strong> Pada <strong>Hari ke-3</strong> siang–sore (13:00–17:30) ada agenda keluarga mendadak, dan pada <strong>Hari ke-4</strong> kondisi fisik lelah sehingga kapasitas fokus turun menjadi maks. 2 jam di sore hari. Seluruh kegiatan tetap (ibadah, makan, tidur) dipertahankan.</p>
+    <table class="tbl-compact">
+        <thead>
+            <tr>
+                <th style="width: 13%;">Hari</th>
+                <th style="width: 26%;">Perubahan</th>
+                <th style="width: 39%;">Jadwal Revisi</th>
+                <th style="width: 22%;">Dampak / Mitigasi</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Hari 3</strong></td>
+                <td>Slot 13:00–17:30 hilang</td>
+                <td>08:30–11:00 tema &amp; modal fix · 13:00–17:30 keluarga · Malam istirahat</td>
+                <td>Uji TickTick geser ke Hari 4 sore</td>
+            </tr>
+            <tr>
+                <td><strong>Hari 4</strong></td>
+                <td>Energi turun, pagi istirahat</td>
+                <td>Pagi istirahat · 14:00–15:15 uji gratis TickTick · 15:45–16:45 PWA manifest/SW</td>
+                <td>Baca 5 sumber Misi 2 geser ke Hari 5</td>
+            </tr>
+            <tr>
+                <td><strong>Hari 5</strong></td>
+                <td>Padatkan riset &amp; push</td>
+                <td>08:30–10:30 pengingat/push · 10:45–11:45 cek 5 sumber · 13:30–15:15 tulis Misi 2 · 15:45–17:00 uji Pest</td>
+                <td>Tetap ada jeda 15 mnt &amp; istirahat 90 mnt</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>4.3 Tabel Rencana vs Kegiatan Nyata (Bukti Wajib — Diisi Pemilik)</h3>
+    <table class="tbl-compact">
+        <thead>
+            <tr>
+                <th style="width: 9%;">Hari</th>
+                <th style="width: 25%;">Kegiatan Terencana</th>
+                <th style="width: 14%;">Jam Rencana</th>
+                <th style="width: 15%;">Terlaksana?</th>
+                <th style="width: 13%;">Jam Nyata</th>
+                <th style="width: 24%;">Alasan Selisih</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Hari 1</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">ya/sebagian/tidak</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td></tr>
+            <tr><td>Hari 2</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">ya/sebagian/tidak</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td></tr>
+            <tr><td>Hari 3</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">ya/sebagian/tidak</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td></tr>
+            <tr><td>Hari 4</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">ya/sebagian/tidak</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td></tr>
+            <tr><td>Hari 5</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">ya/sebagian/tidak</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td></tr>
+            <tr><td>Hari 6</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">ya/sebagian/tidak</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td></tr>
+            <tr><td>Hari 7</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td><td class="fill">ya/sebagian/tidak</td><td class="fill">&nbsp;</td><td class="fill">&nbsp;</td></tr>
+        </tbody>
+    </table>
+
+    <div class="write-box">
+        <strong>Analisis Akhir Misi 1 [ISI ANDA]:</strong> Persentase terlaksana penuh = ___% (___/7 hari). Pola penyebab selisih utama: (1) ... (2) ... Apakah jadwal awal AI terlalu optimis? ...
+    </div>
+</section>
+
+<!-- ==================== HALAMAN 3 ==================== -->
+<section class="page">
+    <h2 class="blue">5. Hasil Misi 2 — AI Research Assistant (Mini Research Report)</h2>
+    <p><strong>Topik:</strong> <em>Pengingat Berbasis Web Push pada PWA dengan Laravel</em> — relevan langsung dengan kebutuhan <strong>K2</strong> (diingatkan sebelum tenggat) dan <strong>K5</strong> (nyaman di ponsel via PWA) pada Kerjain.</p>
+
+    <h3>5.1 Latar Belakang &amp; Alur Kerja Teknis</h3>
+    <p>Berbeda dengan aplikasi native, aplikasi web tidak berjalan terus di latar belakang sehingga pengguna rentan melewatkan tenggat. Kombinasi <strong>PWA</strong> dan <strong>Web Push API</strong> memungkinkan pengiriman notifikasi dengan satu basis kode tanpa toko aplikasi. Lima tahap alur kerjanya:</p>
+    <ol>
+        <li><strong>Izin lewat gestur pengguna:</strong> tombol klik memanggil <code>Notification.requestPermission()</code> dan <code>pushManager.subscribe()</code> memakai <em>VAPID public key</em>.</li>
+        <li><strong>Simpan langganan di server:</strong> endpoint push service browser (FCM/APNs/Mozilla) dan kunci <code>p256dh</code>/<code>auth</code> disimpan pada tabel <code>push_subscriptions</code>.</li>
+        <li><strong>Scheduler &amp; enkripsi:</strong> Laravel memindai tabel <code>reminders</code> tiap menit, melakukan <em>claim</em> atomik <code>sent_at</code>, lalu mengirim payload terenkripsi dengan <em>VAPID private key</em> melalui paket <code>laravel-notification-channels/webpush</code>.</li>
+        <li><strong>Penerimaan latar belakang:</strong> push service meneruskan pesan ke Service Worker perangkat walau tab tertutup.</li>
+        <li><strong>Tampilan &amp; klik:</strong> event <code>push</code> memanggil <code>showNotification()</code>; event <code>notificationclick</code> membuka/fokus ke URL tugas (<code>data.url</code>).</li>
+    </ol>
+
+    <h3>5.2 Batasan Platform &amp; Keputusan Arsitektur</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 22%;">Aspek Teknis</th>
+                <th style="width: 40%;">Temuan Utama</th>
+                <th style="width: 38%;">Penerapan &amp; Mitigasi di Kerjain</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>iOS / iPadOS</strong></td>
+                <td>Web Push Safari didukung sejak 16.4, <strong>hanya</strong> bila aplikasi dipasang ke Layar Utama (standalone).</td>
+                <td>Deteksi iOS non-standalone dan tampilkan panduan <em>Bagikan &rarr; Tambah ke Layar Utama</em>.</td>
+            </tr>
+            <tr>
+                <td><strong>Gestur Pengguna</strong></td>
+                <td>Izin notifikasi tidak boleh diminta otomatis saat halaman dimuat (diblokir Safari/UX buruk).</td>
+                <td>Alur 2 langkah: penjelasan ramah &rarr; tombol klik <strong>Aktifkan notifikasi</strong>.</td>
+            </tr>
+            <tr>
+                <td><strong>HTTPS &amp; Lokal</strong></td>
+                <td>Service Worker dan Push API mensyaratkan HTTPS atau <code>localhost</code>.</td>
+                <td>Demo lokal via <code>localhost:8000</code>; produksi wajib HTTPS + cron + queue worker.</td>
+            </tr>
+            <tr>
+                <td><strong>Izin Ditolak</strong></td>
+                <td>Popup izin tidak bisa dipicu ulang lewat JavaScript setelah pengguna menekan Blokir.</td>
+                <td>Petunjuk pengaturan situs + <strong>kotak masuk notifikasi in-app</strong> (<code>database</code> channel).</td>
+            </tr>
+            <tr>
+                <td><strong>Anti-Duplikasi</strong></td>
+                <td>Scheduler yang tumpang tindih berisiko mengirim notifikasi dua kali.</td>
+                <td>Claim atomik <code>UPDATE reminders SET sent_at=? WHERE id=? AND sent_at IS NULL</code>.</td>
+            </tr>
+            <tr>
+                <td><strong>SW Tulis Tangan</strong></td>
+                <td>Dokumentasi Vite PWA menyatakan integrasi dengan struktur <code>public/</code> &amp; Blade Laravel rumit.</td>
+                <td><code>public/sw.js</code> tulis tangan (hanya app shell/offline + push; tanpa cache respons Inertia).</td>
+            </tr>
+            <tr>
+                <td><strong>Windows / Laragon</strong></td>
+                <td><code>webpush:vapid</code> bisa gagal jika <code>OPENSSL_CONF</code> tidak mengarah ke <code>openssl.cnf</code>.</td>
+                <td>Ditemukan nyata saat setup; solusi dicatat di <code>README.md</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>5.3 Rekomendasi Implementasi</h3>
+    <p>Gunakan kanal ganda (<strong>Web Push + kotak masuk in-app</strong>), simpan semua waktu dalam <strong>UTC</strong> dan konversi ke <code>users.timezone</code>, dokumentasikan kebutuhan <code>schedule:work</code> dan <code>queue:work</code>, serta uji langsung pada perangkat Android/desktop nyata sebelum rilis.</p>
+
+    <h3>5.4 Tabel Verifikasi 5 Sumber Resmi (Bukti Wajib — Dibuka &amp; Dicek Pemilik)</h3>
+    <table class="tbl-compact">
+        <thead>
+            <tr>
+                <th style="width: 4%;">#</th>
+                <th style="width: 39%;">Judul &amp; URL Sumber</th>
+                <th style="width: 13%;">Tgl Dibuka</th>
+                <th style="width: 24%;">Klaim yang Diuji</th>
+                <th style="width: 20%;">Cocok? / Catatan</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td><strong>Apple Developer</strong> — Sending web push notifications<br /><code>developer.apple.com/documentation/usernotifications/sending-web-push-notifications-in-web-apps-and-browsers</code></td>
+                <td class="fill">[ ] ___</td>
+                <td>Izin lewat gestur pengguna &amp; SW menangani push</td>
+                <td class="fill">[ ] Ya/Sebagian/Tidak</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td><strong>WebKit</strong> — Web Push for Web Apps on iOS &amp; iPadOS<br /><code>webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/</code></td>
+                <td class="fill">[ ] ___</td>
+                <td>iOS/iPadOS 16.4+ wajib dipasang ke Layar Utama</td>
+                <td class="fill">[ ] Ya/Sebagian/Tidak</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td><strong>Packagist</strong> — <code>laravel-notification-channels/webpush</code><br /><code>packagist.org/packages/laravel-notification-channels/webpush</code></td>
+                <td class="fill">[ ] ___</td>
+                <td>Trait <code>HasPushSubscriptions</code> &amp; perintah <code>webpush:vapid</code></td>
+                <td class="fill">[ ] Ya/Sebagian/Tidak</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td><strong>Laravel News</strong> — Laravel Web Push Notifications<br /><code>laravel-news.com/laravel-web-push-notifications</code></td>
+                <td class="fill">[ ] ___</td>
+                <td>Alur VAPID, tabel subscription, dan kanal notifikasi</td>
+                <td class="fill">[ ] Ya/Sebagian/Tidak</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td><strong>Vite PWA</strong> — Laravel Framework Guide<br /><code>vite-pwa-org.netlify.app/frameworks/laravel</code></td>
+                <td class="fill">[ ] ___</td>
+                <td>Penyesuaian direktori/build pada integrasi Laravel</td>
+                <td class="fill">[ ] Ya/Sebagian/Tidak</td>
+            </tr>
+        </tbody>
+    </table>
+    <p style="font-size: 7.5pt; color: #555;"><em>Catatan: Detail lengkap versi 2 halaman tersimpan di <code>docs/misi-2-research-assistant.md</code>.</em></p>
+</section>
+
+<!-- ==================== HALAMAN 4 ==================== -->
+<section class="page">
+    <h2 class="pink">6. Hasil Misi 3 — AI Web Researcher (Comparison Report)</h2>
+    <p><strong>Tujuan:</strong> membandingkan 5 platform pengelola tugas/aktivitas yang mewakili spektrum sederhana hingga agentik untuk memetakan posisi dan celah yang realistis bagi <strong>Kerjain</strong>. <em>Angka harga di bawah berasal dari bahan riset awal <code>ANALISIS.md</code> (28 Des 2026) dan bersifat indikatif — wajib dicek ulang di halaman resmi saat mencoba platform.</em></p>
+
+    <h3>6.1 Tabel Perbandingan 5 Platform</h3>
+    <table class="tbl-compact">
+        <thead>
+            <tr>
+                <th style="width: 14%;">Kriteria</th>
+                <th style="width: 17%;">Todoist</th>
+                <th style="width: 17%;">TickTick</th>
+                <th style="width: 17%;">Notion</th>
+                <th style="width: 17%;">Microsoft To Do</th>
+                <th style="width: 18%;">Motion</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Jenis</strong></td>
+                <td>Pengelola tugas murni</td>
+                <td>Tugas + kalender + kebiasaan + Pomodoro</td>
+                <td>Ruang kerja dokumen &amp; database</td>
+                <td>Daftar tugas ringan</td>
+                <td>Auto-scheduler AI + proyek</td>
+            </tr>
+            <tr>
+                <td><strong>Harga (individu)*</strong></td>
+                <td>Gratis; Pro &plusmn;$5/bln (tahunan) / &plusmn;$7 (bulanan)</td>
+                <td>Gratis; Premium &plusmn;$35,99/thn (&plusmn;$2,99/bln)</td>
+                <td>Gratis; AI penuh &amp; agen di paket berbayar</td>
+                <td>Gratis penuh</td>
+                <td>&plusmn;$29/bln (tahunan) – &plusmn;$49/bln (bulanan); tanpa gratis</td>
+            </tr>
+            <tr>
+                <td><strong>Pengingat</strong></td>
+                <td>Gratis: otomatis bila tanggal+jam; kustom/lokasi/berulang = Pro</td>
+                <td>Ada di gratis; opsi lanjutan di Premium</td>
+                <td>Bukan fokus utama pengingat (cek sendiri)</td>
+                <td>Ada, sederhana</td>
+                <td>Lewat penjadwalan otomatis ke kalender</td>
+            </tr>
+            <tr>
+                <td><strong>AI</strong></td>
+                <td>AI Assist (Pro); voice capture (Ramble) di gratis</td>
+                <td>Lebih terbatas dibanding Todoist</td>
+                <td>Notion AI &amp; Custom Agents (kredit)</td>
+                <td>Minimal / tidak menonjol</td>
+                <td>Inti produk: auto-scheduling &amp; AI chat</td>
+            </tr>
+            <tr>
+                <td><strong>Platform</strong></td>
+                <td>Web, iOS, Android, desktop, ekstensi</td>
+                <td>Web, mobile, desktop</td>
+                <td>Web, mobile, desktop</td>
+                <td>Web, mobile, desktop</td>
+                <td>Web, mobile</td>
+            </tr>
+            <tr>
+                <td><strong>Kelebihan</strong></td>
+                <td>Input bahasa natural sangat cepat; integrasi luas</td>
+                <td>All-in-one terjangkau</td>
+                <td>Sangat fleksibel (database, relasi, subtugas)</td>
+                <td>Gratis &amp; terintegrasi ekosistem Microsoft</td>
+                <td>Menggeser jadwal otomatis saat rencana berubah</td>
+            </tr>
+            <tr>
+                <td><strong>Kekurangan</strong></td>
+                <td>Batas gratis (proyek/filter); harga sempat naik</td>
+                <td>Batas daftar/tugas gratis; integrasi lebih sedikit</td>
+                <td>Setup awal rumit; kurang cepat untuk catatan singkat</td>
+                <td>Fitur dasar; identitas visual terbatas</td>
+                <td>Mahal &amp; kompleks untuk kebutuhan harian kecil</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>6.2 Celah untuk Kerjain &amp; Rekomendasi Jujur</h3>
+    <div class="grid-2">
+        <div class="col">
+            <div class="note-box">
+                <strong>Celah yang Dipilih Kerjain:</strong><br />
+                &bull; Pengingat kustom tersedia <strong>gratis</strong> (tanpa Pro).<br />
+                &bull; Alur sempit K1–K5: catat cepat &rarr; hari ini &rarr; diingatkan.<br />
+                &bull; Bahasa Indonesia &amp; tampilan neobrutalism terang/gelap.<br />
+                &bull; Data milik sendiri &amp; kode terbuka untuk dipelajari.
+            </div>
+        </div>
+        <div class="col">
+            <div class="note-box">
+                <strong>Rekomendasi Pengguna:</strong><br />
+                &bull; Butuh siap pakai &amp; fitur lengkap hemat: <strong>TickTick</strong>.<br />
+                &bull; Fokus input cepat &amp; integrasi: <strong>Todoist</strong>.<br />
+                &bull; Butuh gratis sederhana: <strong>Microsoft To Do</strong>.<br />
+                &bull; Belajar &amp; kendali penuh atas kode: <strong>Kerjain</strong>.
+            </div>
+        </div>
+    </div>
+
+    <h3>6.3 Bukti Coba Sendiri 2 Platform Gratis (Bukti Wajib — Diisi Pemilik)</h3>
+    <p><em>Aturan keamanan: gunakan paket gratis saja, jangan berlangganan atau memasukkan data pembayaran. Gunakan data tugas tiruan.</em></p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 30%;">Aspek yang Diuji</th>
+                <th style="width: 35%;">Platform 1: Todoist (Gratis)</th>
+                <th style="width: 35%;">Platform 2: TickTick (Gratis)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Tanggal dicoba</td><td class="fill">[ISI ANDA]</td><td class="fill">[ISI ANDA]</td></tr>
+            <tr><td>Waktu sampai tugas pertama tersimpan</td><td class="fill">[___ detik / menit]</td><td class="fill">[___ detik / menit]</td></tr>
+            <tr><td>Pengingat kustom gratis atau berbayar?</td><td class="fill">[ISI ANDA]</td><td class="fill">[ISI ANDA]</td></tr>
+            <tr><td>Apakah notifikasi benar-benar muncul?</td><td class="fill">[Ya/Tidak + perangkat]</td><td class="fill">[Ya/Tidak + perangkat]</td></tr>
+            <tr><td>Batas paket gratis yang ditemui</td><td class="fill">[ISI ANDA]</td><td class="fill">[ISI ANDA]</td></tr>
+            <tr><td>Klaim AI di §6.1 yang ternyata beda/berubah</td><td class="fill">[ISI ANDA]</td><td class="fill">[ISI ANDA]</td></tr>
+            <tr><td>File screenshot bukti</td><td><code>docs/log/screenshots/todoist.png</code></td><td><code>docs/log/screenshots/ticktick.png</code></td></tr>
+        </tbody>
+    </table>
+
+    <p style="font-size: 7.5pt; color: #555;"><strong>Sumber resmi pengecekan harga:</strong> todoist.com/pricing &bull; ticktick.com &bull; notion.com/pricing &bull; to-do.microsoft.com &bull; usemotion.com. Rincian lengkap tersimpan di <code>docs/misi-3-web-researcher.md</code>.</p>
+</section>
+
+<!-- ==================== HALAMAN 5 ==================== -->
+<section class="page">
+    <h2 class="green">7. Hasil Misi 5 (Wajib) — AI Productivity Agent (Kerjain)</h2>
+    <p><strong>Produk:</strong> <strong>Kerjain</strong>, aplikasi web progresif (PWA) untuk mencatat aktivitas pribadi, memfilter tugas hari ini/minggu ini, dan menerima pengingat notifikasi lintas perangkat.</p>
+
+    <div class="stat-row">
+        <div class="stat-card yellow">
+            <div class="num">13 / 13</div>
+            <div class="lbl">FR MVP Terbangun</div>
+        </div>
+        <div class="stat-card green">
+            <div class="num">20 / 20</div>
+            <div class="lbl">Pest Test Lulus</div>
+        </div>
+        <div class="stat-card pink">
+            <div class="num">124</div>
+            <div class="lbl">Assertions Terverifikasi</div>
+        </div>
+        <div class="stat-card blue">
+            <div class="num">0</div>
+            <div class="lbl">Error tsc / Pint</div>
+        </div>
+    </div>
+
+    <h3>7.1 Stack Teknologi &amp; Cakupan Fitur MVP (FR-01 s.d. FR-13)</h3>
+    <ul>
+        <li><strong>Backend:</strong> Laravel <code>13.49.0</code> (PHP <code>8.5.12</code>), Laravel Fortify <code>1.45.0</code>, <code>inertiajs/inertia-laravel</code> <code>3.8.0</code>, <code>laravel-notification-channels/webpush</code> <code>13.0.1</code>, database SQLite (dev) / MySQL-ready.</li>
+        <li><strong>Frontend:</strong> Inertia React <code>3.12.0</code>, React <code>19.3.1</code>, TypeScript <code>7.1.2</code>, Tailwind CSS v4, HeroUI v3 (<code>3.2.9</code>), Vite <code>8</code>.</li>
+        <li><strong>Alur data utama:</strong> <code>React/Inertia &rarr; Route &rarr; FormRequest/TaskPolicy &rarr; Controller &rarr; TaskPresenter (UTC/timezone) &rarr; DB</code>.</li>
+        <li><strong>Alur pengingat:</strong> <code>Schedule (tiap menit) &rarr; reminders:dispatch (claim atomik sent_at) &rarr; Queue &rarr; WebPush + Database &rarr; public/sw.js</code>.</li>
+        <li><strong>Fitur yang selesai:</strong> Auth &amp; rate limit (FR-01) &bull; Setup awal nama &amp; zona waktu (FR-02) &bull; CRUD + soft delete &amp; undo (FR-03) &bull; Toggle selesai menonaktifkan pengingat (FR-04) &bull; Filter tanggal zona waktu, status, prioritas, cari &amp; urutan di query string (FR-05) &bull; Pengingat preset/kustom (FR-06) &bull; Izin push klik 2 langkah + panduan iOS + tes + cabut (FR-07) &bull; Scheduler atomik (FR-08) &bull; Kotak masuk notifikasi (FR-09) &bull; Dashboard <code>/today</code> (FR-10) &bull; Tema terang/gelap hitam murni tanpa kedip (FR-11) &bull; PWA manifest, SW, offline, ikon 192/512/maskable (FR-12) &bull; Profil &amp; hapus akun dengan password (FR-13).</li>
+    </ul>
+
+    <h3>7.2 Bukti Pengujian Otomatis &amp; Hal yang Belum Diuji Manual</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 30%;">Pemeriksaan</th>
+                <th style="width: 16%;">Status</th>
+                <th style="width: 54%;">Keterangan Bukti</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><code>php artisan test</code> (Pest)</td><td><strong>LULUS</strong></td><td>20 passed, 124 assertions (auth, onboarding, CRUD, policy, WIB vs UTC, dispatch atomik, push, hapus akun)</td></tr>
+            <tr><td><code>php vendor/bin/pint --test</code></td><td><strong>LULUS</strong></td><td>Seluruh kode PHP memenuhi standar format Pint</td></tr>
+            <tr><td><code>npm.cmd run typecheck</code></td><td><strong>LULUS</strong></td><td><code>tsc --noEmit</code> ketat tanpa galat</td></tr>
+            <tr><td><code>npm.cmd run build</code></td><td><strong>LULUS</strong></td><td>Vite 8 sukses (4.553 modul; termasuk setelah perbaikan <code>TaskModal</code>)</td></tr>
+            <tr><td><code>php artisan schedule:list</code></td><td><strong>TERDAFTAR</strong></td><td><code>* * * * * php artisan reminders:dispatch</code></td></tr>
+            <tr><td>Git commit lokal</td><td><strong>BERSIH</strong></td><td><code>8cdb491</code> (MVP) &amp; <code>931d734</code> (fix modal + docs); tanpa <code>.env</code> / kunci privat</td></tr>
+            <tr><td>Uji manual browser / Lighthouse / Web Push nyata</td><td><em>Menunggu pemilik</em></td><td>Lengkapi screenshot &amp; centang checklist <code>PRD.md</code> §10</td></tr>
+        </tbody>
+    </table>
+
+    <h3>7.3 Satu Fitur yang Diubah Manual Tanpa AI (Bukti Wajib PDF — Diisi Pemilik)</h3>
+    <table>
+        <tbody>
+            <tr>
+                <th style="width: 28%;">Fitur yang diubah manual</th>
+                <td class="fill">[ISI ANDA — mis. tambah ikon di PriorityBadge / filter cepat baru]</td>
+            </tr>
+            <tr>
+                <th>Berkas &amp; baris yang diubah</th>
+                <td class="fill">[ISI ANDA — contoh: resources/js/components/brut/PriorityBadge.tsx:10-35]</td>
+            </tr>
+            <tr>
+                <th>Hash commit Git</th>
+                <td class="fill">[ISI ANDA — hasil git log -n 1 --oneline]</td>
+            </tr>
+            <tr>
+                <th>Penjelasan singkat (3 kalimat untuk presentasi kelas)</th>
+                <td class="fill">[ISI ANDA — apa yang diubah, mengapa perlu, bagaimana cara kerjanya]</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- ==================== HALAMAN 6 ==================== -->
+<section class="page">
+    <h2>8. Tabel Perbandingan Wajib: Chatbot atau Agen?</h2>
+    <p>Sesuai instruksi PDF halaman 2–3: pada Misi 5, berikan <strong>prompt awal yang sama persis</strong> kepada satu chatbot mode chat biasa (mis. ChatGPT atau Gemini) dan kepada agen AI, lalu isi hasil percobaan dengan angka nyata Anda sendiri.</p>
+
+    <table style="font-size: 8.6pt;">
+        <thead>
+            <tr>
+                <th style="width: 34%;">Yang Diukur</th>
+                <th style="width: 31%;">Chatbot (mode chat biasa)</th>
+                <th style="width: 35%;">Agen AI (Jalur B — Kerjain)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><strong>Waktu sampai aplikasi berjalan (menit)</strong></td>
+                <td class="fill">[ISI ANDA — dari prompt pertama s.d. login &rarr; tambah tugas &rarr; reload berhasil]</td>
+                <td class="fill">[ISI ANDA — catat durasi sesi Anda; build otomatis selesai &plusmn;15 mnt]</td>
+            </tr>
+            <tr>
+                <td><strong>Jumlah prompt</strong></td>
+                <td class="fill">[ISI ANDA — seluruh pesan termasuk perbaikan]</td>
+                <td><strong>3 prompt</strong> dalam sesi pembangunan ini (mulai, setuju rencana, perbaikan modal &amp; docs)</td>
+            </tr>
+            <tr>
+                <td><strong>Jumlah error yang ditemukan</strong></td>
+                <td class="fill">[ISI ANDA — error instal/jalan + perilaku salah]</td>
+                <td><strong>6 error teknis nyata</strong> ditemukan &amp; diperbaiki (rincian pada §9)</td>
+            </tr>
+            <tr>
+                <td><strong>Kebutuhan pengguna yang terpenuhi (dari 5)</strong></td>
+                <td class="fill">[ISI ANDA — ___ / 5]</td>
+                <td><strong>5 / 5</strong> secara arsitektur &amp; uji otomatis <em>(verifikasi manual browser oleh pemilik)</em></td>
+            </tr>
+            <tr>
+                <td><strong>Jumlah campur tangan Anda</strong></td>
+                <td class="fill">[ISI ANDA — copy-paste kode/error, edit file, jalankan perintah]</td>
+                <td class="fill">[ISI ANDA — contoh: menyetujui rencana, melapor bug modal di browser, isi data pribadi]</td>
+            </tr>
+            <tr>
+                <td><strong>Tindakan yang dilakukan AI sendiri</strong></td>
+                <td>Hanya memberi teks penjelasan &amp; potongan kode; tidak bisa membuat file, menginstal paket, menjalankan tes, atau membuat commit Git.</td>
+                <td>Membaca dokumen proyek, mengaktifkan ekstensi PHP, membuat proyek Laravel 13 &amp; seluruh file kode/PWA/test, menjalankan Pest/Pint/<code>tsc</code>/Vite, memperbaiki 6 bug, serta membuat commit Git.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="note-box">
+        <strong>Definisi Pengukuran (agar perbandingan adil):</strong>
+        <em>Waktu sampai berjalan</em> = dari prompt pertama hingga alur <code>login &rarr; tambah tugas &rarr; muat ulang &rarr; data tetap ada</code> berhasil.
+        <em>Campur tangan</em> = setiap kali Anda menyalin-tempel galat, mengedit file, menjalankan perintah sendiri, atau memberi persetujuan izin.
+    </div>
+
+    <h3>8.1 Paragraf Penutup Pilihan (Wajib — Tulis Sendiri)</h3>
+    <div class="write-box" style="min-height: 76px;">
+        [ISI ANDA — 1 paragraf: berdasarkan angka pada tabel di atas, untuk pekerjaan membangun aplikasi web lengkap seperti Kerjain, mana yang Anda pilih (Chatbot atau Agen AI) dan apa alasannya? Contoh poin yang bisa dibahas: penghematan waktu setup/testing, risiko bug tersembunyi, dan pentingnya tetap memeriksa hasil agen.]
+    </div>
+
+    <h3>8.2 Ringkasan Persiapan Menjelaskan Kode di Kelas</h3>
+    <table class="tbl-compact">
+        <thead>
+            <tr>
+                <th style="width: 28%;">Pertanyaan Potensi Dosen</th>
+                <th style="width: 72%;">Jawaban Ringkas</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>Alur request tambah tugas</td>
+                <td><code>TaskModal.tsx</code> (<code>useForm</code>) &rarr; <code>POST /tasks</code> (Inertia) &rarr; <code>StoreTaskRequest</code> validasi &rarr; <code>TaskController::store()</code> konversi tenggat ke UTC lewat <code>TaskPresenter</code> &rarr; simpan <code>tasks</code> &amp; <code>reminders</code> &rarr; redirect dengan flash &rarr; props diperbarui otomatis.</td>
+            </tr>
+            <tr>
+                <td>Pencegahan akses data orang lain</td>
+                <td>Query selalu melalui <code>$request-&gt;user()-&gt;tasks()</code>; <code>UpdateTaskRequest</code> mengecek <code>$user-&gt;can('update', $task)</code>; <code>toggle</code>/<code>destroy</code>/<code>restore</code> memakai <code>Gate::authorize(...)</code> ke <code>TaskPolicy</code> (mengembalikan HTTP 403 bagi pengguna lain).</td>
+            </tr>
+            <tr>
+                <td>Anti-duplikasi pengingat</td>
+                <td><code>DispatchDueReminders</code> melakukan <em>update</em> atomik <code>WHERE id = ? AND sent_at IS NULL</code>; notifikasi hanya diantrekan jika tepat 1 baris berubah.</td>
+            </tr>
+            <tr>
+                <td>Cara kerja Service Worker</td>
+                <td><code>public/sw.js</code> menerima event <code>push</code> lalu memanggil <code>showNotification()</code>; klik membuka URL tugas (<code>notificationclick</code>). Respons Inertia sengaja tidak di-cache.</td>
+            </tr>
+            <tr>
+                <td>Mengapa UTC + <code>users.timezone</code></td>
+                <td>Menghindari kesalahan hitung <em>Hari Ini / Terlambat</em> saat zona waktu server (UTC) berbeda dari pengguna (mis. WIB UTC+7).</td>
+            </tr>
+            <tr>
+                <td>Bug yang diperbaiki saat uji</td>
+                <td>HeroUI v3 <code>.modal__header</code> memakai <code>flex-col</code> (tombol <code>X</code> jatuh ke tengah) dan <code>&lt;form&gt;</code> memutus flex scroll; diperbaiki di commit <code>931d734</code>.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+
+<!-- ==================== HALAMAN 7 ==================== -->
+<section class="page">
+    <h2 class="pink">9. Kesalahan AI yang Ditemukan &amp; Perbaikannya (6 Kasus Nyata)</h2>
+    <p>Syarat PDF minimal <strong>3 kesalahan AI</strong> beserta perbaikannya. Berikut <strong>6 kesalahan nyata</strong> yang benar-benar terjadi selama pembangunan proyek Kerjain:</p>
+
+    <table class="tbl-compact">
+        <thead>
+            <tr>
+                <th style="width: 4%;">#</th>
+                <th style="width: 24%;">Kesalahan yang Ditemukan</th>
+                <th style="width: 20%;">Cara Terdeteksi</th>
+                <th style="width: 15%;">Dampak</th>
+                <th style="width: 37%;">Perbaikan &amp; Bukti</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td><code>AGENTS.md</code> bawaan Laravel 13 menimpa <code>agents.md</code> proyek</td>
+                <td>Inspeksi file setelah memindahkan scaffold di Windows (case-insensitive)</td>
+                <td>Panduan proyek asli sempat tergantikan boilerplate</td>
+                <td>Dipulihkan dari konteks baca sebelumnya ke <code>ai/agents.md</code> dan root <code>AGENTS.md</code> (commit <code>8cdb491</code>).</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td><code>vite.config.js</code> bawaan mengalahkan <code>vite.config.ts</code></td>
+                <td>Output <code>vite build</code> awal hanya memproses 3 modul (<code>app.js</code> 0 kB)</td>
+                <td>Bundle frontend kosong; halaman Inertia gagal render</td>
+                <td><code>vite.config.js</code> dihapus agar <code>vite.config.ts</code> (React + Inertia + Tailwind v4) dipakai. Build ulang: 4.553 modul.</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>Memanggil <code>$this-&gt;authorize()</code> di <code>TaskController</code></td>
+                <td>Pest menghasilkan HTTP 500 <code>Call to undefined method authorize()</code></td>
+                <td>Toggle, hapus, dan pulihkan tugas gagal total</td>
+                <td>Diganti <code>Gate::authorize(...)</code> karena base <code>Controller</code> Laravel 13 tidak menyertakan trait tersebut (Pest 20/20 lulus).</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td><code>php artisan webpush:vapid</code> gagal (<code>Unable to create the key</code>)</td>
+                <td>Eksekusi perintah generate VAPID di Windows/Laragon</td>
+                <td>Kunci Web Push tidak dapat dibuat</td>
+                <td>Set <code>OPENSSL_CONF</code> ke <code>extras\ssl\openssl.cnf</code> milik PHP Laragon &amp; dicatat di <code>README.md</code> (berhasil menghasilkan kunci).</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Asumsi waktu uji zona waktu salah (<code>00:30 WIB</code> saat <code>01:00 WIB</code>)</td>
+                <td>Pest gagal: <code>activeTasks</code> overdue berisi 2 bukan 1</td>
+                <td>Uji gagal memisahkan kasus <em>hari ini</em> vs <em>terlambat</em></td>
+                <td>Waktu tugas uji digeser ke <code>02:30 WIB</code> sehingga masih hari sama dan belum lewat (Pest 20/20 lulus).</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td><strong>Modal <code>TaskModal</code> tidak bisa di-scroll &amp; tombol <code>X</code> di tengah</strong></td>
+                <td>Temuan langsung pemilik saat menguji UI di browser</td>
+                <td>Tombol simpan tak terjangkau &amp; tampilan header rusak</td>
+                <td>Diperbaiki dengan menjaga rantai <code>flex min-h-0 flex-1 flex-col overflow-hidden</code> pada <code>&lt;form&gt;</code>, <code>overflow-y-auto</code> pada <code>Modal.Body</code>, dan <code>flex-row justify-between</code> + <code>ml-auto shrink-0</code> untuk tombol <code>X</code> (commit <code>931d734</code>).</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>10. Kesimpulan</h3>
+    <div class="write-box" style="min-height: 62px;">
+        [ISI ANDA — 2–4 kalimat kesimpulan pribadi Anda: apa pelajaran terbesar dari menggunakan agen AI untuk proyek nyata, mengapa pengujian otomatis &amp; pemeriksaan manusia tetap wajib, serta kesiapan Anda menjelaskan keputusan teknis di kelas.]
+    </div>
+
+    <h3>11. Pernyataan Kejujuran Penggunaan Alat AI</h3>
+    <table>
+        <tbody>
+            <tr>
+                <th style="width: 30%;">Alat AI yang dipakai</th>
+                <td>
+                    &bull; <strong>Claude (Anthropic):</strong> menyusun draf awal <code>PRD.md</code>, <code>ANALISIS.md</code>, dan <code>ai/agents.md</code>.<br />
+                    &bull; <strong>Antigravity (Gemini — agen Jalur B):</strong> membangun kode Kerjain (M0–M6), memperbaiki 6 bug termasuk modal, menjalankan Pest/Pint/<code>tsc</code>/Vite, serta menyusun draf dokumen <code>docs/</code> dan HTML laporan ini.<br />
+                    &bull; <strong>Chatbot pembanding:</strong> <span class="fill">[ISI ANDA — nama, versi/tanggal]</span> untuk percobaan tabel §8.
+                </td>
+            </tr>
+            <tr>
+                <th>Bagian yang dikerjakan sendiri</th>
+                <td class="fill">[ISI ANDA — contoh: 5 kebutuhan pengguna, laporan bug modal, 1 fitur manual tanpa AI, realisasi jadwal 7 hari, pembacaan 5 sumber, percobaan gratis Todoist &amp; TickTick, tabel chatbot vs agen, dan kesimpulan]</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>12. Checklist Akhir Pengumpulan (PDF Halaman 3)</h3>
+    <ul class="checklist">
+        <li><span class="box-check"></span> Identitas &amp; jalur akses (A/B) sudah dilengkapi</li>
+        <li><span class="box-check done"></span> Tema, 5 kebutuhan pengguna, dan hasil misi (1, 2, 3, 5) tersusun dalam PDF &le; 8 halaman</li>
+        <li><span class="box-check done"></span> Tabel perbandingan <em>Chatbot atau Agen?</em> (6 baris persis PDF) tersedia</li>
+        <li><span class="box-check done"></span> Minimal 3 kesalahan AI + perbaikannya (6 kasus nyata tercatat)</li>
+        <li><span class="box-check"></span> Tautan repo GitHub Misi 5 + hash commit 1 fitur manual tanpa AI</li>
+        <li><span class="box-check"></span> Seluruh kolom <code>[ISI ANDA]</code> sudah diisi dengan bukti asli &amp; screenshot terlampir</li>
+    </ul>
+</section>
+
+<!-- ==================== LAMPIRAN (DI LUAR 8 HALAMAN) ==================== -->
+<section class="page">
+    <div class="appendix-tag">Lampiran (Di Luar Hitungan 8 Halaman Utama)</div>
+    <h2>Lampiran — Log Prompt &amp; Screenshot Proses</h2>
+
+    <h3>A. Ringkasan Log Prompt Sesi Eksekusi</h3>
+    <table class="tbl-compact">
+        <thead>
+            <tr>
+                <th style="width: 5%;">#</th>
+                <th style="width: 17%;">Tanggal / Jam</th>
+                <th style="width: 16%;">Alat</th>
+                <th style="width: 34%;">Prompt (ringkas / utuh di <code>docs/log/prompts/</code>)</th>
+                <th style="width: 28%;">Hasil Singkat</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1</td>
+                <td>28 Des 2026<br />16:30 WIB</td>
+                <td>Agen AI<br />(Jalur B)</td>
+                <td><code>@[Aplikasi-Student-task-tracker] eksekusi pembuatan aplikasi</code></td>
+                <td>Cek lingkungan lokal, temukan ekstensi SQLite/GMP belum aktif, tampilkan rencana M0–M6 &amp; minta izin.</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>28 Des 2026<br />16:32 WIB</td>
+                <td>Agen AI<br />(Jalur B)</td>
+                <td><code>ya lanjutkan</code></td>
+                <td>MVP Kerjain selesai (commit <code>8cdb491</code>), 20/20 Pest lulus, Pint lulus, <code>tsc</code> lulus, Vite build lulus.</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>28 Des 2026<br />16:55 WIB</td>
+                <td>Agen AI<br />(Jalur B)</td>
+                <td><code>form modal mengalami masalh tidak bisa scroll ... tombol x ... buat hasil di folder docs ...</code></td>
+                <td>Fix scroll &amp; posisi tombol <code>X</code> <code>TaskModal.tsx</code> + buat dokumentasi Misi 1–3 &amp; 5 di <code>docs/</code> (commit <code>931d734</code>).</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>28 Des 2026<br />17:06 WIB</td>
+                <td>Agen AI<br />(Jalur B)</td>
+                <td><code>baca lampiran pdf ... mekanisme isi laporannya dalam bentuk pdf dan harus ada tabel perbandingan</code></td>
+                <td>Menyusun laporan PDF rapi (&le; 8 halaman di luar lampiran) sesuai struktur PDF tugas lengkap dengan tabel perbandingan wajib.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <h3>B. Daftar Tempat Menempelkan Screenshot Bukti (<code>docs/log/screenshots/</code>)</h3>
+    <p><em>Tambahkan tangkapan layar berikut sebelum mengumpulkan tugas (termasuk screenshot saat fitur gagal / error):</em></p>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 30%;">Nama Berkas yang Disarankan</th>
+                <th style="width: 45%;">Isi Screenshot</th>
+                <th style="width: 25%;">Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td><code>01-beranda-hero.png</code></td><td>Halaman beranda Kerjain (mode terang &amp; gelap)</td><td class="fill">[ ] Tempelkan</td></tr>
+            <tr><td><code>02-setup-awal.png</code></td><td>Halaman onboarding <code>/setup</code> (nama &amp; zona waktu)</td><td class="fill">[ ] Tempelkan</td></tr>
+            <tr><td><code>03-modal-sebelum-fix.png</code></td><td>Bukti bug modal tidak bisa scroll / tombol <code>X</code> di tengah</td><td class="fill">[ ] Tempelkan</td></tr>
+            <tr><td><code>04-modal-sesudah-fix.png</code></td><td>Bukti modal sesudah diperbaiki (bisa scroll &amp; <code>X</code> di tepi kanan)</td><td class="fill">[ ] Tempelkan</td></tr>
+            <tr><td><code>05-dashboard-today.png</code></td><td>Dashboard <code>/today</code> &amp; filter <code>/tasks</code></td><td class="fill">[ ] Tempelkan</td></tr>
+            <tr><td><code>06-pwa-notifikasi.png</code></td><td>Audit Lighthouse PWA Installable &amp; halaman notifikasi push</td><td class="fill">[ ] Tempelkan</td></tr>
+            <tr><td><code>07-todoist-gratis.png</code></td><td>Bukti uji gratis Todoist (Misi 3)</td><td class="fill">[ ] Tempelkan</td></tr>
+            <tr><td><code>08-ticktick-gratis.png</code></td><td>Bukti uji gratis TickTick (Misi 3)</td><td class="fill">[ ] Tempelkan</td></tr>
+            <tr><td><code>09-chatbot-pembanding.png</code></td><td>Prompt awal &amp; hasil chatbot pembanding (tabel §8)</td><td class="fill">[ ] Tempelkan</td></tr>
+            <tr><td><code>10-pest-pass.png</code></td><td>Output terminal <code>php artisan test</code> (20/20 lulus)</td><td class="fill">[ ] Tempelkan</td></tr>
+        </tbody>
+    </table>
+
+    <div class="note-box">
+        <strong>Cara Memperbarui PDF Setelah Mengisi <code>[ISI ANDA]</code>:</strong>
+        Buka <code>docs/laporan-eksplorasi-ai-agent.html</code> di Chrome, edit teks yang ditandai <code>[ISI ANDA]</code>, lalu tekan <strong>Ctrl + P &rarr; Simpan sebagai PDF</strong> (A4, aktifkan <em>Background graphics</em>) atau jalankan:<br />
+        <code>"C:\Program Files\Google\Chrome\Application\chrome.exe" --headless --disable-gpu --no-pdf-header-footer --print-to-pdf="docs\laporan-eksplorasi-ai-agent.pdf" "docs\laporan-eksplorasi-ai-agent.html"</code>
+    </div>
+</section>
+
+</body>
+</html>

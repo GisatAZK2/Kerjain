@@ -8,6 +8,7 @@ Folder ini berisi dokumentasi hasil kerja untuk tugas individu POLMIND **"Eksplo
 
 | Misi | Peran | Berkas | Status |
 |---|---|---|---|
+| **Laporan PDF** | Laporan lengkap &le; 8 halaman + lampiran (dengan tabel perbandingan *Chatbot atau Agen?*) | [laporan-eksplorasi-ai-agent.pdf](laporan-eksplorasi-ai-agent.pdf) · [HTML sumber](laporan-eksplorasi-ai-agent.html) | 8 halaman terverifikasi (7 isi + 1 lampiran); tinggal isi bagian `[ISI ANDA]` lalu cetak ulang bila diperbarui |
 | **Misi 1** | AI Personal Assistant (`Personal Planner`) | [misi-1-personal-assistant.md](misi-1-personal-assistant.md) | Jadwal 7 hari + revisi perubahan mendadak selesai; tabel realisasi 7 hari siap diisi |
 | **Misi 2** | AI Research Assistant (`Mini Research Report`, 2 halaman) | [misi-2-research-assistant.md](misi-2-research-assistant.md) | Laporan 2 halaman + 5 sumber resmi siap dicek & dicentang |
 | **Misi 3** | AI Web Researcher (`Comparison Report`, 5 platform) | [misi-3-web-researcher.md](misi-3-web-researcher.md) | Tabel & analisis 5 platform selesai; panduan & tabel coba 2 platform gratis siap diisi |
