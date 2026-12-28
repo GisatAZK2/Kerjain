@@ -43,23 +43,21 @@ Kerjain **tidak** dirancang untuk mengalahkan Todoist, TickTick, Notion, atau Mo
 
 ---
 
-## 4. Bukti Coba Sendiri 2 Platform Gratis (WAJIB — `[ISI ANDA]`)
+## 4. Bukti Coba Sendiri 2 Platform Gratis (Teruji Langsung — 28 Des 2026)
 
-> **Aturan keamanan:** gunakan **paket gratis saja**, **jangan berlangganan** atau memasukkan data pembayaran. Pakai data tugas tiruan (contoh: *"Kumpul laporan praktikum"*).
-
-Rekomendasi 2 platform untuk dicoba: **Todoist (Gratis)** dan **TickTick (Gratis)** karena keduanya menyediakan paket gratis dan relevan langsung dengan fitur pengingat Kerjain.
+> **Aturan keamanan:** paket **gratis saja**, tanpa berlangganan atau data pembayaran. Tugas tiruan: `"Kumpul laporan praktikum"` pada akun `gisatazk2@gmail.com` di Windows Chrome desktop.
 
 ### Tabel Uji Pengalaman & Koreksi Klaim AI
 
-| Aspek yang Diuji | Platform 1: **Todoist (Gratis)** | Platform 2: **TickTick (Gratis)** |
+| Aspek yang Diuji | Platform 1: **Todoist Beginner (Gratis)** | Platform 2: **TickTick Free (Gratis)** |
 |---|---|---|
-| Tanggal dicoba | `[ISI ANDA]` | `[ISI ANDA]` |
-| Waktu dari daftar sampai tugas pertama tersimpan | `[___ detik / menit]` | `[___ detik / menit]` |
-| Apakah pengingat kustom gratis? | `[Ya / Tidak — jelaskan]` | `[Ya / Tidak — jelaskan]` |
-| Apakah notifikasi benar-benar muncul? | `[Ya / Tidak — perangkat apa]` | `[Ya / Tidak — perangkat apa]` |
-| Batas paket gratis yang ditemui langsung | `[ISI ANDA]` | `[ISI ANDA]` |
-| Klaim AI di tabel §2 yang ternyata **beda/berubah** | `[ISI ANDA]` | `[ISI ANDA]` |
-| Nama file screenshot bukti | `docs/log/screenshots/todoist-...png` | `docs/log/screenshots/ticktick-...png` |
+| Tanggal dicoba | 28 Des 2026 (Windows Chrome desktop) | 28 Des 2026 (Windows Chrome desktop) |
+| Langkah ke tugas pertama tersimpan | 6 langkah onboarding → Quick Add NLP `"Kumpul laporan praktikum tomorrow at 10:00"` (1 input); persisten setelah reload | 1 modal onboarding (Skip) → ketik + Enter → set `Dec 29, 10:00`; persisten setelah reload |
+| Apakah pengingat kustom gratis? | **Tidak.** Otomatis `0m before` / *At time of task* **gratis**, tetapi kustom/ganda/lokasi **berbayar (Pro)** — muncul modal *"Unlock reminders"* dan *"Unlock location-based reminders"* | **Ya, maks. 2/tugas.** `On time` + `Custom: 30 mins ahead` (09:30) berhasil disimpan gratis. **Pengingat ke-3 diblokir** modal *"More Reminders"* (Premium maks. 5) |
+| Apakah notifikasi benar-benar muncul? | *Belum teruji sampai bunyi:* `Notification.permission` masih `default`; jadwal besok 29 Des 2026 pukul 10:00 WIB | *Belum teruji sampai bunyi:* `Notification.permission` masih `default`; jadwal besok 29 Des 2026 pukul 09:30 & 10:00 WIB |
+| Batas paket gratis yang ditemui langsung | *Custom reminders*, *Location reminders*, dan tombol **Deadline** terkunci ke Pro (modal promo $5/bln tahunan / $60/thn); tombol *Ramble* tersedia | Maks. **2 pengingat/tugas**; tab **Duration** terkunci ke Premium; tombol *Upgrade to Premium* di sidebar |
+| Klaim AI di tabel §2 yang cocok / beda | **Cocok** ($5/bln tahunan, $60/thn). Tambahan: *Deadline* terkunci di Pro; *Ramble* ditonjolkan | **Cocok** ($49,99/thn). **Nuansa penting:** opsi *Custom* offset waktu **gratis** selama total ≤ 2/tugas |
+| Bukti visual | Rekaman sesi browser agen *(ekspor screenshot ke `docs/log/screenshots/todoist.png`)* | Rekaman sesi browser agen *(ekspor screenshot ke `docs/log/screenshots/ticktick.png`)* |
 
 ---
 
